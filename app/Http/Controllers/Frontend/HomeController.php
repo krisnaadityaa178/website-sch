@@ -11,6 +11,7 @@ use App\Services\AboutSchoolService;
 use App\Models\Staff;
 use App\Models\Extracurricular;
 use App\Models\Facility;
+use App\Models\Information;
 
 class HomeController extends Controller
 {
@@ -32,58 +33,60 @@ class HomeController extends Controller
 
         // Get statistics (you can add these to settings or calculate dynamically)
         $stats = [
-            'students' => 653, // Total siswa
-            'teachers' => 48, // Total guru
-            'achievements' => 16, // Total prestasi
+            'students' => \App\Models\Setting::get('total_students', 653),
+            'teachers' => \App\Models\Setting::get('total_teachers', 48),
+            'achievements' => \App\Models\Setting::get('total_achievements', 16),
         ];
 
         // Get featured information/news
         $featuredNews = $this->informationService->getFeaturedInformation(3);
 
-        // Get latest information
-        $latestNews = $this->informationService->getLatestInformation(6);
+        // Get latest information - FIXED: Direct query with limit + get()
+        $latestNews = Information::where('is_active', true)
+            ->whereNotNull('published_at')
+            ->where('published_at', '<=', now())
+            ->orderBy('published_at', 'desc')
+            ->limit(6)
+            ->get();
 
         // Get upcoming agendas
         $upcomingAgendas = $this->agendaService->getUpcomingAgendas(5);
 
         // Get staff highlights (e.g., kepala sekolah dan wakil)
-        $featuredStaff = Staff::active()
+        $featuredStaff = Staff::where('is_active', true)
             ->whereIn('position', ['Kepala Sekolah', 'Wakil Kepala Sekolah'])
-            ->ordered()
+            ->orderBy('order', 'asc')
             ->take(5)
             ->get();
 
         // Get teaching staff for homepage display
-        $teachingStaff = Staff::active()
-            ->teachingStaff()
-            ->ordered()
+        $teachingStaff = Staff::where('is_active', true)
+            ->where('type', 'teaching_staff')
+            ->orderBy('order', 'asc')
             ->take(6)
             ->get();
 
         // Get educational staff for homepage display
-        $educationalStaff = Staff::active()
-            ->educationalStaff()
-            ->ordered()
+        $educationalStaff = Staff::where('is_active', true)
+            ->where('type', 'educational_staff')
+            ->orderBy('order', 'asc')
             ->take(6)
             ->get();
 
         // Get facilities
-        $facilities = Facility::active()
-            ->ordered()
+        $facilities = Facility::where('is_active', true)
+            ->orderBy('order', 'asc')
             ->take(6)
             ->get();
 
         // Get extracurriculars
-        $extracurriculars = Extracurricular::active()
-            ->ordered()
+        $extracurriculars = Extracurricular::where('is_active', true)
+            ->orderBy('order', 'asc')
             ->take(6)
             ->get();
 
         // Get latest galleries
         $latestGalleries = $this->galleryService->getLatestGalleries(6);
-
-        // Get testimonials (if you have testimonials feature)
-        // You can add this later if needed
 
         return view('frontend.home', compact(
             'sliders',

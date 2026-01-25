@@ -6,27 +6,27 @@
             <!-- School Info -->
             <div class="space-y-4">
                 <div class="flex items-center gap-3">
-                    <img src="{{ asset('images/logo.png') }}" alt="Logo" class="h-16 w-auto brightness-0 invert">
+                    <img src="{{ asset('images/logo-sekolah.png') }}" alt="Logo" class="h-16 w-auto">
                     <div>
-                        <h3 class="text-xl font-heading font-bold text-white">SMA SWASTA</h3>
-                        <p class="text-sm text-secondary-400 font-semibold">HARAPAN MEDAN</p>
+                        <h3 class="text-xl font-heading font-semibold text-white">Yayasan Perguruan</h3>
+                        <p class="text-xl text-white font-semibold">Gadjah Mada</p>
                     </div>
                 </div>
-                <p class="text-sm text-neutral-400 leading-relaxed">
+                <!-- <p class="text-sm text-neutral-400 leading-relaxed">
                     {{ App\Models\Setting::get('footer_about', 'SMA Swasta Harapan Medan berkomitmen untuk memberikan pendidikan berkualitas yang mengembangkan potensi siswa secara holistik.') }}
-                </p>
+                </p> -->
                 
                 <!-- Address -->
                 <div class="space-y-2">
-                    <h4 class="font-semibold text-white">Alamat Sekolah :</h4>
+                    <h4 class="font-semibold text-sm text-white">Alamat Sekolah :</h4>
                     <p class="text-sm text-neutral-400">
-                        {{ $contact->address ?? 'Alamat Jalan, Imam Bonjol No. 35 Medan, Kelurahan Jati, Kecamatan Medan Maimun, Kota Medan - 20152' }}
+                        {{ $contact->address ?? 'Jl. HM. Said, Gaharu, Kec. Medan Tim., Kota Medan, Sumatera Utara - 20233' }}
                     </p>
                 </div>
                 
                 <!-- Social Media -->
                 <div class="space-y-2">
-                    <h4 class="font-semibold text-white">Sosial Media</h4>
+                    <h4 class="font-semibold text-sm text-white">Sosial Media</h4>
                     <div class="flex items-center gap-3">
                         @if(isset($contact->social_media['whatsapp']))
                         <a href="https://wa.me/{{ $contact->social_media['whatsapp'] }}" target="_blank" class="w-8 h-8 flex items-center justify-center rounded-full bg-neutral-800 hover:bg-secondary-600 transition-colors">
@@ -68,9 +68,9 @@
             </div>
 
             <!-- Profil Sekolah -->
-            <div class="space-y-4">
-                <h3 class="text-lg font-heading font-bold text-white">Profil Sekolah</h3>
-                <ul class="space-y-2">
+            <div class="space-y-2">
+                <h3 class="text-lg font-heading font-semibold text-white">Profil Sekolah</h3>
+                <ul class="space-y-1">
                     <li>
                         <a href="{{ route('about.profile') }}" class="text-sm text-neutral-400 hover:text-secondary-400 transition-colors">Profil Sekolah</a>
                     </li>
@@ -96,9 +96,9 @@
             </div>
 
             <!-- Link Penting -->
-            <div class="space-y-4">
-                <h3 class="text-lg font-heading font-bold text-white">Link Penting</h3>
-                <ul class="space-y-2">
+            <div class="space-y-2">
+                <h3 class="text-lg font-heading font-semibold text-white">Link Penting</h3>
+                <ul class="space-y-1">
                     <li>
                         <a href="https://dapo.kemdikbud.go.id" target="_blank" class="text-sm text-neutral-400 hover:text-secondary-400 transition-colors">Dapodikdasmen</a>
                     </li>
@@ -124,9 +124,9 @@
             </div>
 
             <!-- Quick Contact -->
-            <div class="space-y-4">
-                <h3 class="text-lg font-heading font-bold text-white">Hubungi Kami</h3>
-                <ul class="space-y-3">
+            <div class="space-y-3">
+                <h3 class="text-lg font-heading font-semibold text-white">Hubungi Kami</h3>
+                <ul class="space-y-2">
                     <li class="flex items-start gap-3">
                         <svg class="w-5 h-5 text-secondary-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -160,7 +160,7 @@
     <div class="border-t border-neutral-800">
         <div class="container-custom py-6">
             <p class="text-center text-sm text-neutral-500">
-                {{ date('Y') }} © SMAS Harapan Medan
+                {{ date('Y') }} © Yayasan Perguruan Gadjah Mada
             </p>
         </div>
     </div>

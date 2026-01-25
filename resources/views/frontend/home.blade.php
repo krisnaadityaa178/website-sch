@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Beranda - SMA Swasta Harapan Medan')
+@section('title', 'Beranda - Yayasan Perguruan Gadjah Mada')
 
 @section('content')
 
@@ -91,8 +91,8 @@
             <div class="relative">
                 @if($profile->image)
                 <img src="{{ Storage::url($profile->image) }}" 
-                     alt="Kepala Sekolah" 
-                     class="rounded-2xl shadow-lg w-full">
+                    alt="Kepala Sekolah" 
+                    class="rounded-2xl shadow-lg w-full">
                 @else
                 <div class="aspect-video bg-neutral-200 rounded-2xl flex items-center justify-center">
                     <svg class="w-24 h-24 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -160,7 +160,7 @@
     <div class="container-custom">
         <div class="flex items-center justify-between mb-12">
             <div>
-                <h2 class="section-title">Berita & Informasi</h2>
+                <h2 class="section-title font-semibold">Berita & Informasi</h2>
                 <p class="section-subtitle">Informasi terkini seputar kegiatan sekolah</p>
             </div>
             <a href="{{ route('information.index') }}" class="btn btn-outline hidden md:inline-flex">
@@ -174,8 +174,8 @@
                 @if($news->featured_image)
                 <div class="relative overflow-hidden rounded-lg mb-4">
                     <img src="{{ Storage::url($news->featured_image) }}" 
-                         alt="{{ $news->title }}" 
-                         class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300">
+                        alt="{{ $news->title }}" 
+                        class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300">
                     <div class="absolute top-4 left-4">
                         <span class="badge badge-primary">{{ $news->category }}</span>
                     </div>
@@ -225,7 +225,7 @@
     <div class="container-custom">
         <div class="flex items-center justify-between mb-12">
             <div>
-                <h2 class="section-title">Agenda Mendatang</h2>
+                <h2 class="section-title font-semibold">Agenda Mendatang</h2>
                 <p class="section-subtitle">Jadwal kegiatan sekolah</p>
             </div>
             <a href="{{ route('agenda.index') }}" class="btn btn-outline hidden md:inline-flex">
@@ -284,7 +284,7 @@
 <section class="section bg-neutral-50">
     <div class="container-custom">
         <div class="text-center mb-12">
-            <h2 class="section-title">Staff Pengajar</h2>
+            <h2 class="section-title font-semibold">Staff Pengajar</h2>
             <p class="section-subtitle">Tenaga pendidik berpengalaman dan berkualitas</p>
         </div>
 
@@ -293,8 +293,8 @@
             <div class="text-center group">
                 <div class="relative mb-4">
                     <img src="{{ Storage::url($staff->photo) }}" 
-                         alt="{{ $staff->name }}" 
-                         class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-white shadow-md group-hover:shadow-lg transition-shadow">
+                        alt="{{ $staff->name }}" 
+                        class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-white shadow-md group-hover:shadow-lg transition-shadow">
                 </div>
                 <h3 class="font-semibold text-neutral-900 mb-1">{{ $staff->name }}</h3>
                 <p class="text-sm text-neutral-600">{{ $staff->position }}</p>
@@ -321,7 +321,7 @@
 <section class="section bg-white">
     <div class="container-custom">
         <div class="text-center mb-12">
-            <h2 class="section-title">Fasilitas Sekolah</h2>
+            <h2 class="section-title font-semibold">Fasilitas Sekolah</h2>
             <p class="section-subtitle">Sarana dan prasarana yang lengkap dan modern</p>
         </div>
 
@@ -331,8 +331,8 @@
                 @if($facility->image)
                 <div class="relative overflow-hidden rounded-lg mb-4">
                     <img src="{{ Storage::url($facility->image) }}" 
-                         alt="{{ $facility->name }}" 
-                         class="w-full h-48 object-cover hover:scale-110 transition-transform duration-300">
+                        alt="{{ $facility->name }}" 
+                        class="w-full h-48 object-cover hover:scale-110 transition-transform duration-300">
                 </div>
                 @endif
                 <div class="w-16 h-16 mx-auto mb-4 bg-primary-100 rounded-full flex items-center justify-center text-primary-600">
@@ -360,7 +360,7 @@
 <section class="section bg-neutral-50">
     <div class="container-custom">
         <div class="text-center mb-12">
-            <h2 class="section-title">Ekstrakurikuler</h2>
+            <h2 class="section-title font-semibold">Ekstrakurikuler</h2>
             <p class="section-subtitle">Berbagai kegiatan untuk mengembangkan bakat dan minat siswa</p>
         </div>
 
@@ -370,8 +370,8 @@
                 @if($ekskul->image)
                 <div class="relative overflow-hidden rounded-lg mb-4">
                     <img src="{{ Storage::url($ekskul->image) }}" 
-                         alt="{{ $ekskul->name }}" 
-                         class="w-full h-48 object-cover hover:scale-110 transition-transform duration-300">
+                        alt="{{ $ekskul->name }}" 
+                        class="w-full h-48 object-cover hover:scale-110 transition-transform duration-300">
                 </div>
                 @endif
                 <h3 class="font-heading font-bold text-xl mb-3">{{ $ekskul->name }}</h3>
@@ -402,7 +402,7 @@
 <section class="section bg-white">
     <div class="container-custom">
         <div class="text-center mb-12">
-            <h2 class="section-title">Galeri Kegiatan</h2>
+            <h2 class="section-title font-semibold">Galeri Kegiatan</h2>
             <p class="section-subtitle">Dokumentasi kegiatan dan momen penting sekolah</p>
         </div>
 
@@ -410,8 +410,8 @@
             @forelse($latestGalleries as $gallery)
             <div class="relative group overflow-hidden rounded-lg aspect-square cursor-pointer">
                 <img src="{{ Storage::url($gallery->image) }}" 
-                     alt="{{ $gallery->title }}" 
-                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    alt="{{ $gallery->title }}" 
+                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
                     <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
                         <h3 class="font-semibold mb-1">{{ $gallery->title }}</h3>
@@ -439,11 +439,11 @@
 {{-- CTA Section --}}
 <section class="section hero-gradient text-white">
     <div class="container-custom text-center">
-        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">
+        <h2 class="text-3xl md:text-4xl font-heading font-semibold mb-4">
             Bergabunglah Bersama Kami
         </h2>
-        <p class="text-xl mb-8 text-white/90 max-w-2xl mx-auto">
-            Wujudkan mimpi dan raih prestasi terbaik di SMA Swasta Harapan Medan
+        <p class="text-medium mb-8 text-white/90 max-w-2xl mx-auto">
+            Wujudkan mimpi dan raih prestasi terbaik di Yayasan Perguruan Gadjah Mada
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="{{ route('information.category', 'PMB') }}" class="btn btn-accent">

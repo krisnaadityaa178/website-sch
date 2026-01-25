@@ -34,10 +34,10 @@ class AdminPanelProvider extends PanelProvider
                 'warning' => Color::Yellow,
                 'danger' => Color::Red,
             ])
-            ->brandName('SMA Swasta Harapan Medan')
-            ->brandLogo(asset('images/logo.png'))
+            ->brandName('Yayasan Perguruan Gadjah Mada')
+            ->brandLogo(asset('images/logo-sekolah.png'))
             ->brandLogoHeight('3rem')
-            ->favicon(asset('images/logo.png'))
+            ->favicon(asset('images/logo-sekolah.png'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

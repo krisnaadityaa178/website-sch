@@ -8,7 +8,7 @@
 
 <section class="hero-gradient text-white py-16">
     <div class="container-custom">
-        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4">Informasi & Berita</h1>
+        <h1 class="text-4xl md:text-5xl font-heading font-semibold mb-4">Informasi & Berita</h1>
         <p class="text-xl text-white/90">Update terkini seputar kegiatan sekolah</p>
     </div>
 </section>
@@ -26,8 +26,8 @@
                         <div class="relative overflow-hidden rounded-lg mb-6 -mx-6 -mt-6">
                             <a href="{{ route('information.show', $info->slug) }}">
                                 <img src="{{ Storage::url($info->featured_image) }}" 
-                                     alt="{{ $info->title }}" 
-                                     class="w-full h-80 object-cover hover:scale-105 transition-transform duration-500">
+                                    alt="{{ $info->title }}" 
+                                    class="w-full h-80 object-cover hover:scale-105 transition-transform duration-500">
                             </a>
                             <div class="absolute top-4 left-4">
                                 <span class="badge badge-primary">{{ $info->category }}</span>

@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@yield('meta_description', 'SMA Swasta Harapan Medan - Mewujudkan Generasi Unggul')">
-    <title>@yield('title', 'SMA Swasta Harapan Medan')</title>
+    <meta name="description" content="@yield('meta_description', 'Yayasan Perguruan Gadjah Mada - Anak Adalah Masa Depan Kita')">
+    <title>@yield('title', 'Yayasan Perguruan Gadjah Mada')</title>
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('images/logo.png') }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset('images/logo-sekolah.png') }}">
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
@@ -79,13 +79,13 @@
     <!-- Main Navigation -->
     <nav id="navbar" class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300">
         <div class="container-custom">
-            <div class="flex items-center justify-between py-4">
+            <div class="flex items-center justify-between py-3">
                 <!-- Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-3">
-                    <img src="{{ asset('images/logo.png') }}" alt="Logo" class="h-12 w-auto">
+                    <img src="{{ asset('images/logo-sekolah.png') }}" alt="Logo" class="h-12 w-auto">
                     <div class="hidden lg:block">
-                        <h1 class="text-xl font-heading font-bold text-neutral-900">NAMA SEKOLAH</h1>
-                        <p class="text-sm text-secondary-600 font-semibold">LOKASI SEKOLAH</p>
+                        <h1 class="text-xl font-heading font-semibold text-neutral-900">Yayasan Perguruan</h1>
+                        <p class="text-xl text-neutral-900 font-semibold">Gadjah Mada</p>
                     </div>
                 </a>
 

@@ -19,7 +19,7 @@ class ContactController extends Controller
     public function store(ContactMessageRequest $request)
     {
         try {
-            // You can send email notification here
+            // Kirim Notifikasi Ke Kontak Email
             // Mail::to($contact->email)->send(new ContactMessage($request->validated()));
 
             return redirect()

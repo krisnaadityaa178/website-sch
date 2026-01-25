@@ -31,7 +31,7 @@
 <section class="hero-gradient text-white py-16">
     <div class="container-custom text-center">
         <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4">Sejarah Singkat</h1>
-        <p class="text-xl text-white/90">SMA Swasta Harapan Medan</p>
+        <p class="text-xl text-white/90">Yayasan Perguruan Gadjah Mada</p>
     </div>
 </section>
 
