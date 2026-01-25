@@ -1,0 +1,184 @@
+{{-- resources/views/frontend/gallery/index.blade.php --}}
+
+@extends('layouts.app')
+
+@section('title', 'Galeri - SMA Swasta Harapan Medan')
+
+@section('content')
+
+<section class="hero-gradient text-white py-16">
+    <div class="container-custom">
+        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4">Galeri</h1>
+        <p class="text-xl text-white/90">Dokumentasi kegiatan dan momen penting sekolah</p>
+    </div>
+</section>
+
+{{-- Filter Categories --}}
+@if($categories->count() > 0)
+<section class="bg-white py-6 border-b sticky top-[73px] z-40">
+    <div class="container-custom">
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ route('gallery.index') }}" 
+               class="px-4 py-2 rounded-lg {{ !request('category') ? 'bg-primary-600 text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200' }} transition-colors">
+                Semua
+            </a>
+            @foreach($categories as $category)
+            <a href="{{ route('gallery.category', $category) }}" 
+               class="px-4 py-2 rounded-lg {{ request('category') == $category ? 'bg-primary-600 text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200' }} transition-colors">
+                {{ $category }}
+            </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+<section class="section bg-neutral-50">
+    <div class="container-custom">
+        @if($galleries->count() > 0)
+        {{-- Masonry Grid --}}
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" x-data="lightbox()">
+            @foreach($galleries as $index => $gallery)
+            <div class="group cursor-pointer" @click="openLightbox({{ $index }})">
+                <div class="relative overflow-hidden rounded-lg aspect-square">
+                    <img src="{{ Storage::url($gallery->image) }}" 
+                         alt="{{ $gallery->title }}" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    
+                    {{-- Overlay --}}
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <h3 class="text-white font-semibold mb-1">{{ $gallery->title }}</h3>
+                            @if($gallery->event_date)
+                            <p class="text-white/80 text-sm">{{ $gallery->event_date->format('d M Y') }}</p>
+                            @endif
+                        </div>
+                        
+                        {{-- View Icon --}}
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                            <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+
+            {{-- Lightbox Modal --}}
+            <div x-show="isOpen" 
+                 x-cloak
+                 @keydown.escape.window="closeLightbox()"
+                 class="fixed inset-0 z-50 flex items-center justify-center bg-black/95"
+                 @click="closeLightbox()">
+                
+                {{-- Close Button --}}
+                <button @click="closeLightbox()" 
+                        class="absolute top-4 right-4 w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white z-50">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+
+                {{-- Previous Button --}}
+                <button @click.stop="prevImage()" 
+                        class="absolute left-4 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+
+                {{-- Image --}}
+                <div @click.stop class="max-w-5xl max-h-[90vh] mx-4">
+                    <img :src="currentImage" 
+                         :alt="currentTitle"
+                         class="max-w-full max-h-[80vh] object-contain">
+                    <div class="text-center mt-4 text-white">
+                        <h3 class="text-xl font-bold" x-text="currentTitle"></h3>
+                        <p class="text-sm text-white/80" x-text="currentDate"></p>
+                    </div>
+                </div>
+
+                {{-- Next Button --}}
+                <button @click.stop="nextImage()" 
+                        class="absolute right-4 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+
+                {{-- Counter --}}
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm">
+                    <span x-text="currentIndex + 1"></span> / <span x-text="images.length"></span>
+                </div>
+            </div>
+        </div>
+
+        {{-- Pagination --}}
+        <div class="mt-8">
+            {{ $galleries->links() }}
+        </div>
+        @else
+        <div class="text-center py-16">
+            <svg class="w-24 h-24 mx-auto text-neutral-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <p class="text-neutral-500 text-lg">Galeri foto belum tersedia</p>
+        </div>
+        @endif
+    </div>
+</section>
+
+@push('scripts')
+<script>
+function lightbox() {
+    return {
+        isOpen: false,
+        currentIndex: 0,
+        images: @json($galleries->map(function($g) {
+            return [
+                'url' => Storage::url($g->image),
+                'title' => $g->title,
+                'date' => $g->event_date ? $g->event_date->format('d M Y') : ''
+            ];
+        })),
+        
+        get currentImage() {
+            return this.images[this.currentIndex]?.url || '';
+        },
+        
+        get currentTitle() {
+            return this.images[this.currentIndex]?.title || '';
+        },
+        
+        get currentDate() {
+            return this.images[this.currentIndex]?.date || '';
+        },
+        
+        openLightbox(index) {
+            this.currentIndex = index;
+            this.isOpen = true;
+            document.body.style.overflow = 'hidden';
+        },
+        
+        closeLightbox() {
+            this.isOpen = false;
+            document.body.style.overflow = '';
+        },
+        
+        nextImage() {
+            this.currentIndex = (this.currentIndex + 1) % this.images.length;
+        },
+        
+        prevImage() {
+            this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+        }
+    }
+}
+</script>
+@endpush
+
+@endsection
