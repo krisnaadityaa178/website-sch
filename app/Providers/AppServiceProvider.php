@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Schema;
 use App\Models\Contact;
 
 class AppServiceProvider extends ServiceProvider
@@ -21,6 +21,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::share('contact', Contact::first());
+        if (Schema::hasTable('contacts')) {
+            $contact = Contact::first();
+            view()->share('contact', $contact);
+        }
     }
 }
