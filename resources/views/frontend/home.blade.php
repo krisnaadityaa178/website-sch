@@ -82,44 +82,6 @@
     @endif
 </section>
 
-{{-- Welcome Section (Sambutan Kepala Sekolah) --}}
-@if($profile)
-<section class="section bg-white">
-    <div class="container-custom">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {{-- Image --}}
-            <div class="relative">
-                @if($profile->image)
-                <img src="{{ Storage::url($profile->image) }}" 
-                    alt="Kepala Sekolah" 
-                    class="rounded-2xl shadow-lg w-full">
-                @else
-                <div class="aspect-video bg-neutral-200 rounded-2xl flex items-center justify-center">
-                    <svg class="w-24 h-24 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                    </svg>
-                </div>
-                @endif
-            </div>
-
-            {{-- Content --}}
-            <div>
-                <h2 class="section-title">{{ $profile->title ?? 'Sambutan Kepala Sekolah' }}</h2>
-                <div class="prose prose-lg max-w-none text-neutral-600 mb-8">
-                    {!! Str::limit($profile->content, 500) !!}
-                </div>
-                <a href="{{ route('about.profile') }}" class="btn btn-primary">
-                    Selengkapnya
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-@endif
-
 {{-- Statistics Section --}}
 <section class="section hero-gradient text-white">
     <div class="container-custom">
@@ -154,6 +116,71 @@
         </div>
     </div>
 </section>
+
+{{-- Principal Welcome Message --}}
+@if($headmaster)
+<section class="section bg-white">
+    <div class="container-custom">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-8">
+                <h2 class="section-title font-semibold">Sambutan Kepala Sekolah</h2>
+                <div class="w-20 h-1 bg-primary-600 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                {{-- Photo --}}
+                <div class="md:col-span-1 text-center">
+                    <div class="relative inline-block">
+                        <div class="w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-primary-100 shadow-lg">
+                            <img src="{{ Storage::url($headmaster->photo) }}" 
+                                 alt="{{ $headmaster->name }}" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-primary-600 text-white px-6 py-2 rounded-full text-sm font-semibold whitespace-nowrap">
+                            {{ $headmaster->position }}
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-neutral-900 mt-8">{{ $headmaster->name }}</h3>
+                    @if($headmaster->education)
+                    <p class="text-sm text-neutral-600">{{ $headmaster->education }}</p>
+                    @endif
+                </div>
+
+                {{-- Welcome Message --}}
+                <div class="md:col-span-2">
+                    <div class="relative">
+                        <svg class="absolute -top-4 -left-4 w-12 h-12 text-primary-100" fill="currentColor" viewBox="0 0 32 32">
+                            <path d="M10 8c-3.3 0-6 2.7-6 6s2.7 6 6 6c1.4 0 2.6-.5 3.6-1.2L11 24h4l3.6-7.2C19.6 17.5 20.6 18 22 18c3.3 0 6-2.7 6-6s-2.7-6-6-6-6 2.7-6 6c0 .8.2 1.6.4 2.3L14 18l-2.4-5.7c.3-.7.4-1.5.4-2.3 0-3.3-2.7-6-6-6z"/>
+                        </svg>
+                        
+                        <div class="prose prose-lg max-w-none text-neutral-700 leading-relaxed">
+                            <p class="mb-4">
+                                Assalamu'alaikum Warahmatullahi Wabarakatuh,
+                            </p>
+                            <p class="mb-4">
+                                Puji syukur kehadirat Allah SWT atas segala rahmat dan karunia-Nya. Selamat datang di website resmi Yayasan Perguruan Gadjah Mada.
+                            </p>
+                            <p class="mb-4">
+                                Kami berkomitmen untuk memberikan pendidikan berkualitas yang tidak hanya fokus pada akademik, tetapi juga pembentukan karakter dan pengembangan potensi setiap siswa. Dengan dukungan tenaga pendidik profesional dan fasilitas yang memadai, kami berupaya menciptakan lingkungan belajar yang kondusif dan inspiratif.
+                            </p>
+                            <p class="mb-4">
+                                Semoga melalui website ini, Anda dapat mengenal lebih dekat visi, misi, dan program-program unggulan kami.
+                            </p>
+                            <p class="font-semibold">
+                                Wassalamu'alaikum Warahmatullahi Wabarakatuh
+                            </p>
+                        </div>
+
+                        <svg class="absolute -bottom-4 -right-4 w-12 h-12 text-primary-100 rotate-180" fill="currentColor" viewBox="0 0 32 32">
+                            <path d="M10 8c-3.3 0-6 2.7-6 6s2.7 6 6 6c1.4 0 2.6-.5 3.6-1.2L11 24h4l3.6-7.2C19.6 17.5 20.6 18 22 18c3.3 0 6-2.7 6-6s-2.7-6-6-6-6 2.7-6 6c0 .8.2 1.6.4 2.3L14 18l-2.4-5.7c.3-.7.4-1.5.4-2.3 0-3.3-2.7-6-6-6z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@endif
 
 {{-- Latest News/Information --}}
 <section class="section bg-neutral-50">
@@ -435,6 +462,74 @@
         @endif
     </div>
 </section>
+
+{{-- Testimonials / Featured Feedback --}}
+@if($testimonials->count() > 0)
+<section class="section bg-neutral-50">
+    <div class="container-custom">
+        <div class="text-center mb-12">
+            <h2 class="section-title font-semibold">Testimoni</h2>
+            <p class="section-subtitle">Apa kata mereka tentang kami</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach($testimonials as $testimonial)
+            <div class="card bg-white relative">
+                {{-- Quote Icon --}}
+                <div class="absolute top-6 right-6 opacity-10">
+                    <svg class="w-16 h-16 text-primary-600" fill="currentColor" viewBox="0 0 32 32">
+                        <path d="M10 8c-3.3 0-6 2.7-6 6s2.7 6 6 6c1.4 0 2.6-.5 3.6-1.2L11 24h4l3.6-7.2C19.6 17.5 20.6 18 22 18c3.3 0 6-2.7 6-6s-2.7-6-6-6-6 2.7-6 6c0 .8.2 1.6.4 2.3L14 18l-2.4-5.7c.3-.7.4-1.5.4-2.3 0-3.3-2.7-6-6-6z"/>
+                    </svg>
+                </div>
+
+                {{-- Feedback Type Badge --}}
+                <div class="mb-4">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
+                        {{ $testimonial->type === 'Pujian' ? 'bg-green-100 text-green-800' : 
+                           ($testimonial->type === 'Saran' ? 'bg-blue-100 text-blue-800' : 'bg-neutral-100 text-neutral-800') }}">
+                        {{ $testimonial->type }}
+                    </span>
+                </div>
+
+                {{-- Message --}}
+                <div class="mb-6">
+                    <p class="text-neutral-700 leading-relaxed italic">
+                        "{{ Str::limit($testimonial->message, 200) }}"
+                    </p>
+                </div>
+
+                {{-- Author Info --}}
+                <div class="flex items-center gap-3 pt-4 border-t border-neutral-100">
+                    <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center text-primary-600 font-bold text-lg">
+                        {{ strtoupper(substr($testimonial->name, 0, 1)) }}
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-neutral-900">{{ $testimonial->name }}</h4>
+                        <p class="text-sm text-neutral-500">{{ $testimonial->created_at->format('d M Y') }}</p>
+                    </div>
+                </div>
+
+                {{-- Admin Response (if any) --}}
+                @if($testimonial->admin_response)
+                <div class="mt-4 p-4 bg-primary-50 rounded-lg border-l-4 border-primary-600">
+                    <p class="text-sm text-neutral-700">
+                        <span class="font-semibold text-primary-600">Respons Admin:</span><br>
+                        {{ Str::limit($testimonial->admin_response, 150) }}
+                    </p>
+                </div>
+                @endif
+            </div>
+            @endforeach
+        </div>
+
+        <div class="text-center mt-8">
+            <a href="{{ route('feedback.index') }}" class="btn btn-primary">
+                Kirim Testimoni Anda
+            </a>
+        </div>
+    </div>
+</section>
+@endif
 
 {{-- CTA Section --}}
 <section class="section hero-gradient text-white">

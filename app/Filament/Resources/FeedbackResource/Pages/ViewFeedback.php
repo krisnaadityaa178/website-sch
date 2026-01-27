@@ -3,19 +3,18 @@
 namespace App\Filament\Resources\FeedbackResource\Pages;
 
 use App\Filament\Resources\FeedbackResource;
-use Filament\Resources\Pages\CreateRecord;
+use Filament\Actions;
+use Filament\Resources\Pages\ViewRecord;
 
-class ViewFeedback extends CreateRecord
+class ViewFeedback extends ViewRecord
 {
     protected static string $resource = FeedbackResource::class;
 
-    protected function getRedirectUrl(): string
+    protected function getHeaderActions(): array
     {
-        return $this->getResource()::getUrl('index');
-    }
-
-    protected function getCreatedNotificationTitle(): ?string
-    {
-        return 'Feedback berhasil ditambahkan';
+        return [
+            Actions\EditAction::make(),
+            Actions\DeleteAction::make(),
+        ];
     }
 }

@@ -1,2 +1,18 @@
 User-agent: *
-Disallow:
+Allow: /
+
+# Sitemap
+Sitemap: {{ config('app.url') }}/sitemap.xml
+
+# Block admin area
+Disallow: /admin/
+Disallow: /login
+Disallow: /register
+
+# Allow important pages
+Allow: /profil/
+Allow: /informasi/
+Allow: /agenda/
+Allow: /galeri/
+Allow: /ekstrakurikuler/
+Allow: /kontak/

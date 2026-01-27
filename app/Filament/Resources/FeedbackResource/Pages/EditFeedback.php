@@ -13,17 +13,17 @@ class EditFeedback extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            Actions\ViewAction::make(),
             Actions\DeleteAction::make(),
         ];
     }
-
-    protected function getRedirectUrl(): string
+    
+    protected function mutateFormDataBeforeSave(array $data): array
     {
-        return $this->getResource()::getUrl('index');
-    }
-
-    protected function getSavedNotificationTitle(): ?string
-    {
-        return 'Feedback berhasil diperbarui';
+        if ($data['status'] === 'responded' && !empty($data['admin_response'])) {
+            $data['responded_at'] = now();
+        }
+        
+        return $data;
     }
 }

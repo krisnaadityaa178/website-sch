@@ -10,12 +10,6 @@ use App\Http\Controllers\Frontend\GalleryController;
 use App\Http\Controllers\Frontend\FeedbackController;
 use App\Http\Controllers\Frontend\ContactController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes - Frontend
-|--------------------------------------------------------------------------
-*/
-
 // Homepage
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -79,6 +73,29 @@ Route::prefix('kontak')->name('contact.')->group(function () {
     Route::get('/', [ContactController::class, 'index'])->name('index');
     Route::post('/', [ContactController::class, 'store'])->name('store');
 });
+
+// Sitemap
+Route::get('/sitemap.xml', function() {
+    $informations = \App\Models\Information::where('is_active', true)
+        ->whereNotNull('published_at')
+        ->where('published_at', '<=', now())
+        ->orderBy('published_at', 'desc')
+        ->get();
+    
+    $agendas = \App\Models\Agenda::where('is_active', true)
+        ->orderBy('start_date', 'desc')
+        ->get();
+    
+    $galleries = \App\Models\Gallery::where('is_active', true)
+        ->orderBy('event_date', 'desc')
+        ->get();
+
+    return response()->view('sitemap', [
+        'informations' => $informations,
+        'agendas' => $agendas,
+        'galleries' => $galleries,
+    ])->header('Content-Type', 'text/xml');
+})->name('sitemap');
 
 // Search
 Route::get('/search', [HomeController::class, 'search'])->name('search');

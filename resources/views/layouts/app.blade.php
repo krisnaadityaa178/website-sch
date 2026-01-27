@@ -6,6 +6,33 @@
     <meta name="description" content="@yield('meta_description', 'Yayasan Perguruan Gadjah Mada - Anak Adalah Masa Depan Kita')">
     <title>@yield('title', 'Yayasan Perguruan Gadjah Mada')</title>
     
+    {{-- SEO Meta Tags --}}
+    <meta name="description" content="{{ $seoData['description'] ?? 'Yayasan Perguruan Gadjah Mada - Lembaga Pendidikan Berkualitas' }}">
+    <meta name="keywords" content="{{ $seoData['keywords'] ?? 'sekolah, pendidikan, yayasan, gadjah mada' }}">
+    <meta name="author" content="{{ config('app.name') }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ $seoData['url'] ?? request()->url() }}">
+
+    {{-- Open Graph Meta Tags --}}
+    <meta property="og:title" content="@yield('title', config('app.name'))">
+    <meta property="og:description" content="{{ $seoData['description'] ?? '' }}">
+    <meta property="og:image" content="{{ $seoData['image'] ?? asset('images/logo.png') }}">
+    <meta property="og:url" content="{{ $seoData['url'] ?? request()->url() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config('app.name') }}">
+    <meta property="og:locale" content="id_ID">
+
+    {{-- Twitter Card Meta Tags --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', config('app.name'))">
+    <meta name="twitter:description" content="{{ $seoData['description'] ?? '' }}">
+    <meta name="twitter:image" content="{{ $seoData['image'] ?? asset('images/logo-sekolah.png') }}">
+
+    {{-- Additional SEO --}}
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('images/logo-sekolah.png') }}">
     
@@ -233,5 +260,27 @@
     </script>
 
     @stack('scripts')
+
+    {{-- Service Worker Registration --}}
+@if(app()->environment('production'))
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => {
+                    console.log('SW registered:', registration);
+                    
+                    // Check for updates every hour
+                    setInterval(() => {
+                        registration.update();
+                    }, 3600000);
+                })
+                .catch(error => {
+                    console.log('SW registration failed:', error);
+                });
+        });
+    }
+</script>
+@endif
 </body>
 </html>
