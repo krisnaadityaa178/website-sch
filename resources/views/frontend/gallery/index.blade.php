@@ -8,7 +8,7 @@
 
 <section class="hero-gradient text-white py-16">
     <div class="container-custom">
-        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4">Galeri</h1>
+        <h1 class="text-4xl md:text-5xl font-heading font-semibold mb-4">Galeri</h1>
         <p class="text-xl text-white/90">Dokumentasi kegiatan dan momen penting sekolah</p>
     </div>
 </section>
@@ -36,11 +36,16 @@
 <section class="section bg-neutral-50">
     <div class="container-custom">
         @if($galleries->count() > 0)
-        {{-- Masonry Grid --}}
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" x-data="lightbox()">
+        {{-- Gallery Grid --}}
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="gallery-grid">
             @foreach($galleries as $index => $gallery)
-            <div class="group cursor-pointer" @click="openLightbox({{ $index }})">
-                <div class="relative overflow-hidden rounded-lg aspect-square">
+            <div class="group cursor-pointer gallery-item" 
+                 onclick="openLightbox({{ $index }})"
+                 data-index="{{ $index }}"
+                 data-url="{{ Storage::url($gallery->image) }}"
+                 data-title="{{ $gallery->title }}"
+                 data-date="{{ $gallery->event_date ? $gallery->event_date->format('d M Y') : '' }}">
+                <div class="relative overflow-hidden rounded-lg aspect-square bg-neutral-200">
                     <img src="{{ Storage::url($gallery->image) }}" 
                          alt="{{ $gallery->title }}" 
                          class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
@@ -48,9 +53,9 @@
                     {{-- Overlay --}}
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
                         <div class="absolute bottom-0 left-0 right-0 p-4">
-                            <h3 class="text-white font-semibold mb-1">{{ $gallery->title }}</h3>
+                            <h3 class="text-white font-semibold mb-1 text-sm line-clamp-2">{{ $gallery->title }}</h3>
                             @if($gallery->event_date)
-                            <p class="text-white/80 text-sm">{{ $gallery->event_date->format('d M Y') }}</p>
+                            <p class="text-white/80 text-xs">{{ $gallery->event_date->format('d M Y') }}</p>
                             @endif
                         </div>
                         
@@ -67,53 +72,51 @@
                 </div>
             </div>
             @endforeach
+        </div>
 
-            {{-- Lightbox Modal --}}
-            <div x-show="isOpen" 
-                 x-cloak
-                 @keydown.escape.window="closeLightbox()"
-                 class="fixed inset-0 z-50 flex items-center justify-center bg-black/95"
-                 @click="closeLightbox()">
+        {{-- Lightbox Modal --}}
+        <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4">
+            {{-- Close Button --}}
+            <button onclick="closeLightbox()" 
+                    class="absolute top-4 right-4 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white z-50 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            {{-- Previous Button --}}
+            <button onclick="prevImage()" 
+                    class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors z-40">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            {{-- Image Container --}}
+            <div class="max-w-6xl w-full text-center">
+                <img id="lightbox-image" 
+                     src="" 
+                     alt=""
+                     class="w-full h-auto max-h-[75vh] object-contain rounded-lg mx-auto mb-4"
+                     style="display: block;">
                 
-                {{-- Close Button --}}
-                <button @click="closeLightbox()" 
-                        class="absolute top-4 right-4 w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white z-50">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-
-                {{-- Previous Button --}}
-                <button @click.stop="prevImage()" 
-                        class="absolute left-4 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                    </svg>
-                </button>
-
-                {{-- Image --}}
-                <div @click.stop class="max-w-5xl max-h-[90vh] mx-4">
-                    <img :src="currentImage" 
-                         :alt="currentTitle"
-                         class="max-w-full max-h-[80vh] object-contain">
-                    <div class="text-center mt-4 text-white">
-                        <h3 class="text-xl font-bold" x-text="currentTitle"></h3>
-                        <p class="text-sm text-white/80" x-text="currentDate"></p>
-                    </div>
+                <div class="text-white">
+                    <h3 id="lightbox-title" class="text-2xl font-bold mb-2"></h3>
+                    <p id="lightbox-date" class="text-sm text-white/80"></p>
                 </div>
+            </div>
 
-                {{-- Next Button --}}
-                <button @click.stop="nextImage()" 
-                        class="absolute right-4 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </button>
+            {{-- Next Button --}}
+            <button onclick="nextImage()" 
+                    class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors z-40">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
 
-                {{-- Counter --}}
-                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm">
-                    <span x-text="currentIndex + 1"></span> / <span x-text="images.length"></span>
-                </div>
+            {{-- Counter --}}
+            <div id="lightbox-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm bg-black/50 px-4 py-2 rounded-full z-40">
+                1 / 1
             </div>
         </div>
 
@@ -134,50 +137,94 @@
 
 @push('scripts')
 <script>
-function lightbox() {
-    return {
-        isOpen: false,
-        currentIndex: 0,
-        images: @json($galleries->map(function($g) {
-            return [
-                'url' => Storage::url($g->image),
-                'title' => $g->title,
-                'date' => $g->event_date ? $g->event_date->format('d M Y') : ''
-            ];
-        })),
-        
-        get currentImage() {
-            return this.images[this.currentIndex]?.url || '';
-        },
-        
-        get currentTitle() {
-            return this.images[this.currentIndex]?.title || '';
-        },
-        
-        get currentDate() {
-            return this.images[this.currentIndex]?.date || '';
-        },
-        
-        openLightbox(index) {
-            this.currentIndex = index;
-            this.isOpen = true;
-            document.body.style.overflow = 'hidden';
-        },
-        
-        closeLightbox() {
-            this.isOpen = false;
-            document.body.style.overflow = '';
-        },
-        
-        nextImage() {
-            this.currentIndex = (this.currentIndex + 1) % this.images.length;
-        },
-        
-        prevImage() {
-            this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-        }
-    }
+// Pure JavaScript Lightbox - No Alpine needed!
+let currentIndex = 0;
+let images = [];
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Collect all gallery items
+    const items = document.querySelectorAll('.gallery-item');
+    images = Array.from(items).map(item => ({
+        url: item.dataset.url,
+        title: item.dataset.title,
+        date: item.dataset.date
+    }));
+    
+    console.log('Gallery initialized with', images.length, 'images');
+    console.log('Images:', images);
+});
+
+function openLightbox(index) {
+    currentIndex = index;
+    const lightbox = document.getElementById('lightbox');
+    const img = document.getElementById('lightbox-image');
+    const title = document.getElementById('lightbox-title');
+    const date = document.getElementById('lightbox-date');
+    const counter = document.getElementById('lightbox-counter');
+    
+    // Set content
+    const current = images[currentIndex];
+    console.log('Opening lightbox:', current);
+    
+    img.src = current.url;
+    img.alt = current.title;
+    title.textContent = current.title;
+    date.textContent = current.date;
+    counter.textContent = `${currentIndex + 1} / ${images.length}`;
+    
+    // Show lightbox
+    lightbox.classList.remove('hidden');
+    lightbox.classList.add('flex');
+    document.body.style.overflow = 'hidden';
 }
+
+function closeLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+}
+
+function nextImage() {
+    currentIndex = (currentIndex + 1) % images.length;
+    updateLightbox();
+}
+
+function prevImage() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    updateLightbox();
+}
+
+function updateLightbox() {
+    const img = document.getElementById('lightbox-image');
+    const title = document.getElementById('lightbox-title');
+    const date = document.getElementById('lightbox-date');
+    const counter = document.getElementById('lightbox-counter');
+    
+    const current = images[currentIndex];
+    
+    img.src = current.url;
+    img.alt = current.title;
+    title.textContent = current.title;
+    date.textContent = current.date;
+    counter.textContent = `${currentIndex + 1} / ${images.length}`;
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+    const lightbox = document.getElementById('lightbox');
+    if (!lightbox.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') prevImage();
+        if (e.key === 'ArrowRight') nextImage();
+    }
+});
+
+// Click outside to close
+document.getElementById('lightbox')?.addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+});
 </script>
 @endpush
 

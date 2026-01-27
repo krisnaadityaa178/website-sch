@@ -8,10 +8,10 @@
 @section('content')
 
 {{-- Breadcrumb --}}
-<section class="bg-neutral-100 py-8">
+<section class="bg-neutral-100 py-4">
     <div class="container-custom">
         <nav class="flex" aria-label="Breadcrumb">
-            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+            <ol class="inline-flex items-center space-x-1 md:space-x-2">
                 <li class="inline-flex items-center">
                     <a href="{{ route('home') }}" class="text-neutral-600 hover:text-primary-600">Beranda</a>
                 </li>

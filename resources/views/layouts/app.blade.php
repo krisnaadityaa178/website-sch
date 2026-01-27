@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="@yield('meta_description', 'Yayasan Perguruan Gadjah Mada - Anak Adalah Masa Depan Kita')">
     <title>@yield('title', 'Yayasan Perguruan Gadjah Mada')</title>
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('images/logo-sekolah.png') }}">
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    
+
+    {{-- Alpine.js for interactive components --}}
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     @stack('styles')
 </head>
 <body class="bg-neutral-50">
