@@ -81,7 +81,7 @@ class HomeController extends Controller
         $latestGalleries = $this->galleryService->getLatestGalleries(8);
         
         // Get featured testimonials/feedback
-        $testimonials = Feedback::where('status', 'featured')
+        $testimonials = Feedback::where('is_featured', true)
             ->orderBy('created_at', 'desc')
             ->take(6)
             ->get();

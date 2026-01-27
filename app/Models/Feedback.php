@@ -9,6 +9,8 @@ class Feedback extends Model
 {
     use HasFactory;
 
+    protected $table = 'feedbacks';
+
     protected $fillable = [
         'name',
         'email',
@@ -18,11 +20,15 @@ class Feedback extends Model
         'status',
         'admin_response',
         'responded_at',
+        'is_featured', // ✅ WAJIB
     ];
 
     protected $casts = [
         'responded_at' => 'datetime',
+        'is_featured' => 'boolean', // ✅ WAJIB
     ];
+
+    /* ========= SCOPES ========= */
 
     public function scopePending($query)
     {
@@ -37,5 +43,10 @@ class Feedback extends Model
     public function scopeResponded($query)
     {
         return $query->where('status', 'responded');
+    }
+
+    public function scopeFeatured($query)
+    {
+        return $query->where('is_featured', true);
     }
 }
