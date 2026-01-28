@@ -2,14 +2,14 @@
 
 @extends('layouts.app')
 
-@section('title', 'Galeri - SMA Swasta Harapan Medan')
+@section('title', 'Galeri - Yayasan Perguruan Gadjah mada')
 
 @section('content')
 
 <section class="hero-gradient text-white py-16">
     <div class="container-custom">
-        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4">Galeri</h1>
-        <p class="text-xl text-white/90">Dokumentasi kegiatan dan momen penting sekolah</p>
+        <h1 class="text-3xl md:text-4xl font-heading font-semibold mb-4">Galeri</h1>
+        <p class="text-xm text-white/90">Dokumentasi kegiatan dan momen penting sekolah</p>
     </div>
 </section>
 
@@ -19,12 +19,12 @@
     <div class="container-custom">
         <div class="flex flex-wrap gap-3">
             <a href="{{ route('gallery.index') }}" 
-               class="px-4 py-2 rounded-lg {{ !request('category') ? 'bg-primary-600 text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200' }} transition-colors">
+                class="px-4 py-2 rounded-lg {{ !request('category') ? 'bg-primary-600 text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200' }} transition-colors">
                 Semua
             </a>
             @foreach($categories as $category)
             <a href="{{ route('gallery.category', $category) }}" 
-               class="px-4 py-2 rounded-lg {{ request('category') == $category ? 'bg-primary-600 text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200' }} transition-colors">
+                class="px-4 py-2 rounded-lg {{ request('category') == $category ? 'bg-primary-600 text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200' }} transition-colors">
                 {{ $category }}
             </a>
             @endforeach

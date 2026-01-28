@@ -9,19 +9,41 @@
 {{-- Hero Slider Section --}}
 <section class="relative overflow-hidden">
     @if($sliders->count() > 0)
-    <div class="hero-slider" x-data="slider()">
+    <div 
+        class="hero-slider relative"
+        x-data="slider()"
+        x-init="start()"
+        @mouseenter="stop()"
+        @mouseleave="start()"
+        >
         <div class="relative h-[500px] md:h-[600px] lg:h-[700px]">
             @foreach($sliders as $index => $slider)
-            <div class="slider-item absolute inset-0 transition-opacity duration-700"
-                :class="currentSlide === {{ $index }} ? 'opacity-100 z-10' : 'opacity-0 z-0'">
+            <div
+                    x-show="currentSlide === {{ $index }}"
+                    x-transition:enter="transition transform ease-in-out duration-700"
+                    x-transition:enter-start="translate-x-full"
+                    x-transition:enter-end="translate-x-0"
+                    x-transition:leave="transition transform ease-in-out duration-700 absolute"
+                    x-transition:leave-start="translate-x-0"
+                    x-transition:leave-end="-translate-x-full"
+                    x-cloak
+                    class="absolute inset-0"
+                >
+
                 <img src="{{ Storage::url($slider->image) }}" 
                     alt="{{ $slider->title }}" 
                     class="w-full h-full object-cover">
                 <div class="overlay"></div>
                 <div class="absolute inset-0 flex items-center z-20">
                     <div class="container-custom">
-                        <div class="max-w-3xl text-white animate-slide-up">
-                            <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-4">
+                        <div 
+                            class="max-w-3xl text-white transition-all duration-700"
+                            :class="currentSlide === {{ $index }} 
+                                ? 'opacity-100 translate-y-0' 
+                                : 'opacity-0 translate-y-8'"
+                        >
+
+                            <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-semibold mb-4">
                                 {{ $slider->title }}
                             </h1>
                             @if($slider->description)
@@ -92,7 +114,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
                     </svg>
                 </div>
-                <h3 class="text-5xl font-bold mb-2">{{ $stats['students'] }}</h3>
+                <h3 class="text-3xl font-semibold mb-2">{{ $stats['students'] }}</h3>
                 <p class="text-lg text-white/90">Siswa</p>
             </div>
             <div class="text-center">
@@ -101,7 +123,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                     </svg>
                 </div>
-                <h3 class="text-5xl font-bold mb-2">{{ $stats['teachers'] }}</h3>
+                <h3 class="text-3xl font-semibold mb-2">{{ $stats['teachers'] }}</h3>
                 <p class="text-lg text-white/90">Tenaga Pengajar</p>
             </div>
             <div class="text-center">
@@ -110,7 +132,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
                     </svg>
                 </div>
-                <h3 class="text-5xl font-bold mb-2">{{ $stats['achievements'] }}</h3>
+                <h3 class="text-3xl font-semibold mb-2">{{ $stats['achievements'] }}</h3>
                 <p class="text-lg text-white/90">Prestasi</p>
             </div>
         </div>
@@ -562,27 +584,37 @@
 function slider() {
     return {
         currentSlide: 0,
-        totalSlides: {{ $sliders->count() }},
-        
-        nextSlide() {
-            this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
+        totalSlides: {{ count($sliders) }},
+        interval: null,
+
+        start() {
+            // pastikan hanya satu interval
+            this.stop()
+
+            this.interval = setInterval(() => {
+                this.next()
+            }, 3000)
         },
-        
-        prevSlide() {
-            this.currentSlide = (this.currentSlide - 1 + this.totalSlides) % this.totalSlides;
-        },
-        
-        init() {
-            // Auto slide every 5 seconds
-            if (this.totalSlides > 1) {
-                setInterval(() => {
-                    this.nextSlide();
-                }, 5000);
+
+        stop() {
+            if (this.interval) {
+                clearInterval(this.interval)
+                this.interval = null
             }
-        }
+        },
+
+        next() {
+            this.currentSlide = (this.currentSlide + 1) % this.totalSlides
+        },
+
+        prev() {
+            this.currentSlide =
+                (this.currentSlide - 1 + this.totalSlides) % this.totalSlides
+        },
     }
 }
 </script>
 @endpush
+
 
 @endsection

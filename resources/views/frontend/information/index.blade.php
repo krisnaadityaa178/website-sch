@@ -2,14 +2,14 @@
 
 @extends('layouts.app')
 
-@section('title', 'Informasi & Berita - SMA Swasta Harapan Medan')
+@section('title', 'Informasi & Berita - Yayasan Perguruan Gadjah Mada')
 
 @section('content')
 
 <section class="hero-gradient text-white py-16">
     <div class="container-custom">
-        <h1 class="text-4xl md:text-5xl font-heading font-semibold mb-4">Informasi & Berita</h1>
-        <p class="text-xl text-white/90">Update terkini seputar kegiatan sekolah</p>
+        <h1 class="text-3xl md:text-4xl font-heading font-semibold mb-4">Informasi & Berita</h1>
+        <p class="text-xm text-white/90">Update terkini seputar kegiatan sekolah</p>
     </div>
 </section>
 

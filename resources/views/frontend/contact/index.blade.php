@@ -8,7 +8,7 @@
 
 <section class="hero-gradient text-white py-16">
     <div class="container-custom">
-        <h1 class="text-4xl md:text-4xl font-heading font-semibold mb-4">Hubungi Kami</h1>
+        <h1 class="text-3xl md:text-4xl font-heading font-semibold mb-2">Hubungi Kami</h1>
         <p class="text-xm text-white/90">Kami siap membantu dan menjawab pertanyaan Anda</p>
     </div>
 </section>

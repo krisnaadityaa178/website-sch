@@ -2,127 +2,172 @@
 
 @extends('layouts.app')
 
-@section('title', 'Visi, Misi & Tujuan - SMA Swasta Harapan Medan')
+@section('title', 'Visi, Misi & Tujuan - Yayasan Perguruan Gadjah Mada')
 
 @section('content')
 
-{{-- Breadcrumb --}}
-<section class="bg-neutral-100 py-8">
+{{-- Header --}}
+<section class="hero-gradient text-white py-16">
     <div class="container-custom">
-        <nav class="flex" aria-label="Breadcrumb">
-            <ol class="inline-flex items-center space-x-1 md:space-x-3">
-                <li class="inline-flex items-center">
-                    <a href="{{ route('home') }}" class="text-neutral-600 hover:text-primary-600">Beranda</a>
-                </li>
-                <li>
-                    <div class="flex items-center">
-                        <svg class="w-4 h-4 text-neutral-400 mx-1" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
-                        </svg>
-                        <span class="text-neutral-900 font-medium">Visi, Misi & Tujuan</span>
-                    </div>
-                </li>
-            </ol>
-        </nav>
+        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4">
+            Visi, Misi & Tujuan
+        </h1>
+        <p class="text-lg md:text-xl text-white/90">
+            Landasan dan arah pengembangan sekolah
+        </p>
     </div>
 </section>
 
-{{-- Content --}}
-<section class="section bg-white">
-    <div class="container-custom">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-12">
-                <h1 class="text-4xl font-heading font-bold mb-4 text-neutral-900">Visi, Misi, & Tujuan Sekolah</h1>
-                <div class="w-24 h-1 bg-primary-600 mx-auto"></div>
-            </div>
+<section class="section bg-neutral-50">
+<div class="container-custom">
+<div class="max-w-6xl mx-auto">
 
-            @if($visionMission && $visionMission->image)
-            <div class="mb-12">
-                <img src="{{ Storage::url($visionMission->image) }}" 
-                     alt="Visi Misi" 
-                     class="w-full max-w-3xl mx-auto rounded-xl shadow-lg">
-            </div>
-            @endif
+@if($visionMission)
 
-            @if($visionMission)
-                {{-- Visi --}}
-                <div class="mb-12">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center flex-shrink-0">
-                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                            </svg>
-                        </div>
-                        <h2 class="text-3xl font-heading font-bold text-neutral-900">VISI</h2>
-                    </div>
-                    <div class="bg-gradient-to-br from-primary-50 to-secondary-50 p-8 rounded-xl">
-                        <div class="prose prose-lg max-w-none">
-                            {!! $visionMission->content !!}
-                        </div>
-                    </div>
+{{-- Featured Image --}}
+@if($visionMission->image)
+<div class="mb-16 -mt-16">
+    <div
+        class="bg-white rounded-2xl shadow-xl overflow-hidden p-4 transition-all hover:shadow-2xl hover:-translate-y-1">
+        <img
+            src="{{ Storage::url($visionMission->image) }}"
+            alt="Visi Misi Tujuan"
+            class="w-full h-auto rounded-xl block object-cover">
+    </div>
+</div>
+@endif
+
+
+{{-- ================= VISI ================= --}}
+<div class="mb-16">
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden
+                transition-all hover:shadow-xl hover:-translate-y-1">
+
+        <div class="bg-gradient-to-r from-primary-600 to-primary-700 px-8 py-6">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
+                    <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5
+                                 c4.478 0 8.268 2.943 9.542 7
+                                 -1.274 4.057-5.064 7-9.542 7
+                                 -4.477 0-8.268-2.943-9.542-7z"/>
+                    </svg>
                 </div>
-
-                {{-- Misi --}}
-                @if($visionMission->meta_data && isset($visionMission->meta_data['misi']))
-                <div class="mb-12">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 bg-secondary-600 rounded-full flex items-center justify-center flex-shrink-0">
-                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        </div>
-                        <h2 class="text-3xl font-heading font-bold text-neutral-900">MISI</h2>
-                    </div>
-                    <div class="space-y-4">
-                        @foreach($visionMission->meta_data as $key => $value)
-                            @if(str_starts_with($key, 'misi_'))
-                            <div class="flex gap-4 p-6 bg-white border-l-4 border-secondary-600 rounded-r-xl shadow-sm hover:shadow-md transition-shadow">
-                                <div class="flex-shrink-0 w-8 h-8 bg-secondary-100 text-secondary-600 rounded-full flex items-center justify-center font-bold">
-                                    {{ str_replace('misi_', '', $key) }}
-                                </div>
-                                <p class="text-neutral-700 leading-relaxed">{{ $value }}</p>
-                            </div>
-                            @endif
-                        @endforeach
-                    </div>
-                </div>
-                @endif
-
-                {{-- Tujuan --}}
-                @if($visionMission->meta_data && isset($visionMission->meta_data['tujuan']))
                 <div>
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 bg-accent-yellow-500 rounded-full flex items-center justify-center flex-shrink-0">
-                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                            </svg>
-                        </div>
-                        <h2 class="text-3xl font-heading font-bold text-neutral-900">TUJUAN</h2>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        @foreach($visionMission->meta_data as $key => $value)
-                            @if(str_starts_with($key, 'tujuan_'))
-                            <div class="p-6 bg-gradient-to-br from-neutral-50 to-neutral-100 rounded-xl hover:shadow-md transition-shadow">
-                                <div class="flex items-start gap-3">
-                                    <svg class="w-6 h-6 text-accent-yellow-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                                    </svg>
-                                    <p class="text-neutral-700">{{ $value }}</p>
-                                </div>
-                            </div>
-                            @endif
-                        @endforeach
-                    </div>
+                    <h2 class="text-3xl font-bold text-white">VISI</h2>
+                    <p class="text-white/80 text-sm">Pandangan Masa Depan</p>
                 </div>
-                @endif
-            @else
-            <div class="text-center py-12">
-                <p class="text-neutral-500">Informasi visi & misi belum tersedia</p>
             </div>
-            @endif
+        </div>
+
+        <div class="p-8 md:p-10">
+            <div class="prose prose-lg max-w-none text-neutral-800">
+                {!! $visionMission->content !!}
+            </div>
         </div>
     </div>
+</div>
+
+{{-- ================= MISI ================= --}}
+@php
+$misiItems = collect($visionMission->meta_data ?? [])
+    ->filter(fn($v,$k) => str_starts_with($k,'misi_') && $v)
+    ->values();
+@endphp
+
+@if($misiItems->count())
+<div class="mb-16">
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden
+                transition-all hover:shadow-xl hover:-translate-y-1">
+
+        <div class="bg-gradient-to-r from-secondary-600 to-secondary-700 px-8 py-6">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
+                    <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M9 12l2 2 4-4m6 2
+                                 a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-white">MISI</h2>
+                    <p class="text-white/80 text-sm">Langkah Strategis</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 md:p-10">
+            <ol class="prose prose-lg max-w-none space-y-6 list-none pl-0">
+                @foreach($misiItems as $i => $misi)
+                <li class="flex gap-4">
+                    <span class="font-bold text-secondary-600 text-xl">
+                        {{ $i + 1 }}.
+                    </span>
+                    <p class="text-neutral-700 leading-relaxed">
+                        {{ $misi }}
+                    </p>
+                </li>
+                @endforeach
+            </ol>
+        </div>
+    </div>
+</div>
+@endif
+
+{{-- ================= TUJUAN ================= --}}
+@php
+$tujuanItems = collect($visionMission->meta_data ?? [])
+    ->filter(fn($v,$k) => str_starts_with($k,'tujuan_') && $v)
+    ->values();
+@endphp
+
+@if($tujuanItems->count())
+<div class="mb-16">
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden
+                transition-all hover:shadow-xl hover:-translate-y-1">
+
+        <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 px-8 py-6">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
+                    <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-white">Nilai - Nilai Sekolah</h2>
+                    <p class="text-white/80 text-sm">Nilai - nilai yang Kami Tanamkan</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 md:p-10">
+            <ul class="prose prose-lg max-w-none space-y-5 list-none pl-0">
+                @foreach($tujuanItems as $tujuan)
+                <li class="flex gap-4">
+                    <svg class="w-6 h-6 text-yellow-500 mt-1 flex-shrink-0"
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="3" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <p class="text-neutral-700 leading-relaxed">
+                        {{ $tujuan }}
+                    </p>
+                </li>
+                @endforeach
+            </ul>
+        </div>
+    </div>
+</div>
+@endif
+
+@endif
+
+</div>
+</div>
 </section>
 
 @endsection

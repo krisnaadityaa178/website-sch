@@ -31,7 +31,7 @@
 <section class="section bg-white">
     <div class="container-custom">
         <div class="max-w-4xl mx-auto">
-            <h1 class="text-4xl font-heading font-bold mb-8 text-neutral-900">
+            <h1 class="text-4xl font-heading font-semibold mb-8 text-neutral-900">
                 {{ $profile->title ?? 'Profil Sekolah' }}
             </h1>
 

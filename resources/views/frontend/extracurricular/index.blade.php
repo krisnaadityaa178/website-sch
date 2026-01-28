@@ -8,8 +8,8 @@
 
 <section class="hero-gradient text-white py-16">
     <div class="container-custom">
-        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4">Ekstrakurikuler</h1>
-        <p class="text-xl text-white/90">Kegiatan pengembangan bakat dan minat siswa</p>
+        <h1 class="text-3xl md:text-4xl font-heading font-sembold mb-2">Ekstrakurikuler</h1>
+        <p class="text-xm text-white/90">Kegiatan pengembangan bakat dan minat siswa</p>
     </div>
 </section>
 
@@ -22,8 +22,8 @@
                 @if($ekskul->image)
                 <div class="relative overflow-hidden -mx-6 -mt-6 mb-6">
                     <img src="{{ Storage::url($ekskul->image) }}" 
-                         alt="{{ $ekskul->name }}" 
-                         class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                        alt="{{ $ekskul->name }}" 
+                        class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
                     <div class="absolute bottom-4 left-4 right-4">
                         <h3 class="font-heading font-bold text-2xl text-white">

@@ -4,18 +4,11 @@
 
 @section('content')
 
-{{-- Page Header --}}
-<section class="page-header hero-gradient">
+{{-- Page Header - DIPERBAIKI --}}
+<section class="hero-gradient text-white py-16">
     <div class="container-custom">
-        <nav class="breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a>
-            <span>/</span>
-            <a href="{{ route('about.profile') }}">Profil</a>
-            <span>/</span>
-            <span>Struktur Organisasi</span>
-        </nav>
-        <h1 class="page-title">Struktur Organisasi</h1>
-        <p class="page-subtitle">Susunan kepemimpinan dan pengelolaan sekolah</p>
+        <h1 class="text-3xl md:text-4xl font-heading font-semibold mb-4">Struktur Organisasi</h1>
+        <p class="text-mx text-white/90">Susunan kepemimpinan dan pengelolaan sekolah</p>
     </div>
 </section>
 
@@ -23,20 +16,23 @@
 <section class="section bg-white">
     <div class="container-custom">
         @if($structure)
-        <div class="max-w-4xl mx-auto">
+        <div class="max-w-5xl mx-auto">
             {{-- Title --}}
-            @if($structure->title)
-            <h2 class="text-3xl font-heading font-bold text-center mb-8">
-                {{ $structure->title }}
-            </h2>
+            <!-- @if($structure->title)
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4 text-neutral-900">
+                    {{ $structure->title }}
+                </h2>
+                <div class="w-24 h-1 bg-primary-600 mx-auto"></div>
+            </div> -->
             @endif
 
             {{-- Structure Image --}}
             @if($structure->image)
-            <div class="mb-8">
+            <div class="mb-12">
                 <img src="{{ Storage::url($structure->image) }}" 
                      alt="Struktur Organisasi" 
-                     class="w-full rounded-lg shadow-lg">
+                     class="w-full rounded-2xl shadow-xl hover:shadow-2xl transition-shadow">
             </div>
             @endif
 
@@ -48,13 +44,18 @@
             @endif
         </div>
         @else
-        <div class="text-center py-12">
-            <svg class="w-24 h-24 mx-auto text-neutral-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-            </svg>
-            <h3 class="text-xl font-semibold text-neutral-700 mb-2">Struktur Organisasi Belum Tersedia</h3>
-            <p class="text-neutral-500 mb-6">Informasi struktur organisasi sedang dalam proses pembaruan</p>
+        <div class="text-center py-16">
+            <div class="w-32 h-32 mx-auto mb-6 bg-neutral-100 rounded-full flex items-center justify-center">
+                <svg class="w-16 h-16 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-neutral-800 mb-3">Struktur Organisasi Belum Tersedia</h3>
+            <p class="text-neutral-600 mb-8 text-lg">Informasi struktur organisasi sedang dalam proses pembaruan</p>
             <a href="{{ route('about.profile') }}" class="btn btn-primary">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
                 Kembali ke Profil
             </a>
         </div>

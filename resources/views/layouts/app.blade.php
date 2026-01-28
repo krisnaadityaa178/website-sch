@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@yield('meta_description', 'Yayasan Perguruan Gadjah Mada - Anak Adalah Masa Depan Kita')">
     <title>@yield('title', 'Yayasan Perguruan Gadjah Mada')</title>
     
     {{-- SEO Meta Tags --}}
@@ -134,7 +133,7 @@
                             <div class="py-2">
                                 <a href="{{ route('about.profile') }}" class="dropdown-item">Profil Sekolah</a>
                                 <a href="{{ route('about.vision-mission') }}" class="dropdown-item">Visi, Misi & Tujuan</a>
-                                <a href="{{ route('about.history') }}" class="dropdown-item">Sejarah Sekolah</a>
+                                <a href="{{ route('about.history') }}" class="dropdown-item">Keunggulan Sekolah</a>
                                 <a href="{{ route('about.structure') }}" class="dropdown-item">Struktur Organisasi</a>
                                 <a href="{{ route('about.facilities') }}" class="dropdown-item">Fasilitas</a>
                                 <a href="{{ route('about.teaching-staff') }}" class="dropdown-item">Staff Pengajar</a>
@@ -144,19 +143,19 @@
                     </div>
 
                     <a href="{{ route('agenda.index') }}" class="nav-link {{ request()->routeIs('agenda.*') ? 'nav-link-active' : '' }} text-sm">
-                        Agenda
+                        Jenjang Pendidikan
                     </a>
                     <a href="{{ route('extracurricular.index') }}" class="nav-link {{ request()->routeIs('extracurricular.*') ? 'nav-link-active' : '' }} text-sm">
-                        Ekstrakurikuler
+                        Kegiatan
                     </a>
                     <a href="{{ route('information.index') }}" class="nav-link {{ request()->routeIs('information.*') ? 'nav-link-active' : '' }}text-sm">
                         Informasi
                     </a>
                     <a href="{{ route('gallery.index') }}" class="nav-link {{ request()->routeIs('gallery.*') ? 'nav-link-active' : '' }} text-sm">
-                        Galeri
+                        Prestasi
                     </a>
                     <a href="{{ route('feedback.index') }}" class="nav-link {{ request()->routeIs('feedback.*') ? 'nav-link-active' : '' }} text-sm">
-                        Masukan & Saran
+                        Saran
                     </a>
                     <a href="{{ route('contact.index') }}" class="nav-link {{ request()->routeIs('contact.*') ? 'nav-link-active' : '' }} text-sm">
                         Kontak

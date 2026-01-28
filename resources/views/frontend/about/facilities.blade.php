@@ -8,8 +8,8 @@
 
 <section class="hero-gradient text-white py-16">
     <div class="container-custom">
-        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4">Fasilitas Sekolah</h1>
-        <p class="text-xl text-white/90">Sarana dan prasarana pendukung pembelajaran</p>
+        <h1 class="text-3xl md:text-4xl font-heading font-semibold mb-2">Fasilitas Sekolah</h1>
+        <p class="text-xm text-white/90">Sarana dan prasarana pendukung pembelajaran</p>
     </div>
 </section>
 
