@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Profil Sekolah - SMA Swasta Harapan Medan')
+@section('title', 'Profil Sekolah - Yayasan Perguruan Gajah Mada')
 
 @section('content')
 
@@ -38,8 +38,8 @@
             @if($profile && $profile->image)
             <div class="mb-8">
                 <img src="{{ Storage::url($profile->image) }}" 
-                     alt="Profil Sekolah" 
-                     class="w-full rounded-xl shadow-lg">
+                    alt="Profil Sekolah" 
+                    class="w-full rounded-xl shadow-lg">
             </div>
             @endif
 

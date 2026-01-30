@@ -3,38 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Yayasan Perguruan Gadjah Mada')</title>
-    
-    {{-- SEO Meta Tags --}}
-    <meta name="description" content="{{ $seoData['description'] ?? 'Yayasan Perguruan Gadjah Mada - Lembaga Pendidikan Berkualitas' }}">
-    <meta name="keywords" content="{{ $seoData['keywords'] ?? 'sekolah, pendidikan, yayasan, gadjah mada' }}">
-    <meta name="author" content="{{ config('app.name') }}">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="{{ $seoData['url'] ?? request()->url() }}">
-
-    {{-- Open Graph Meta Tags --}}
-    <meta property="og:title" content="@yield('title', config('app.name'))">
-    <meta property="og:description" content="{{ $seoData['description'] ?? '' }}">
-    <meta property="og:image" content="{{ $seoData['image'] ?? asset('images/logo.png') }}">
-    <meta property="og:url" content="{{ $seoData['url'] ?? request()->url() }}">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="{{ config('app.name') }}">
-    <meta property="og:locale" content="id_ID">
-
-    {{-- Twitter Card Meta Tags --}}
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title', config('app.name'))">
-    <meta name="twitter:description" content="{{ $seoData['description'] ?? '' }}">
-    <meta name="twitter:image" content="{{ $seoData['image'] ?? asset('images/logo-sekolah.png') }}">
-
-    {{-- Additional SEO --}}
-    <meta name="theme-color" content="#1e40af">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>@yield('title', 'Yayasan Perguruan Gajah Mada')</title>
+    <meta name="description" content="Yayasan Perguruan Gajah Mada - Lembaga Pendidikan Berkualitas">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('images/logo-sekolah.png') }}">
-    
+        
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     @stack('styles')
@@ -105,9 +79,9 @@
     <!-- Main Navigation -->
     <nav id="navbar" class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300">
         <div class="container-custom">
-            <div class="flex items-center justify-between py-3">
+            <div class="flex items-center justify-between py-4 gap-8">
                 <!-- Logo -->
-                <a href="{{ route('home') }}" class="flex items-center gap-3">
+                <a href="{{ route('home') }}" class="flex items-center gap-3 flex-shrink-0">
                     <img src="{{ asset('images/logo-sekolah.png') }}" alt="Logo" class="h-12 w-auto">
                     <div class="hidden lg:block">
                         <h1 class="text-xl font-heading font-semibold text-neutral-900">Yayasan Perguruan</h1>
@@ -116,7 +90,7 @@
                 </a>
 
                 <!-- Desktop Menu -->
-                <div class="hidden lg:flex items-center gap-1">
+                <div class="hidden lg:flex items-center gap-1 flex-1 justify-end">
                     <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }} text-sm">
                         Beranda
                     </a>
@@ -124,7 +98,7 @@
                     <!-- Profil Kami Dropdown -->
                     <div class="relative group">
                         <button class="nav-link flex items-center gap-1 {{ request()->routeIs('about.*') ? 'nav-link-active' : '' }} text-sm">
-                            Profil Kami
+                            Profil
                             <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
@@ -132,8 +106,8 @@
                         <div class="absolute left-0 mt-2 w-64 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform group-hover:translate-y-0 -translate-y-2">
                             <div class="py-2">
                                 <a href="{{ route('about.profile') }}" class="dropdown-item">Profil Sekolah</a>
-                                <a href="{{ route('about.vision-mission') }}" class="dropdown-item">Visi, Misi & Tujuan</a>
-                                <a href="{{ route('about.history') }}" class="dropdown-item">Keunggulan Sekolah</a>
+                                <a href="{{ route('about.vision-mission') }}" class="dropdown-item">Pendahuluan Sekolah</a>
+                                <a href="{{ route('about.advantages') }}" class="dropdown-item">Kelebihan Sekolah</a>
                                 <a href="{{ route('about.structure') }}" class="dropdown-item">Struktur Organisasi</a>
                                 <a href="{{ route('about.facilities') }}" class="dropdown-item">Fasilitas</a>
                                 <a href="{{ route('about.teaching-staff') }}" class="dropdown-item">Staff Pengajar</a>
@@ -142,17 +116,47 @@
                         </div>
                     </div>
 
-                    <a href="{{ route('agenda.index') }}" class="nav-link {{ request()->routeIs('agenda.*') ? 'nav-link-active' : '' }} text-sm">
-                        Jenjang Pendidikan
-                    </a>
-                    <a href="{{ route('extracurricular.index') }}" class="nav-link {{ request()->routeIs('extracurricular.*') ? 'nav-link-active' : '' }} text-sm">
+                    <!-- Jenjang Pendidikan Dropdown (BARU) -->
+                    <div class="relative group">
+                        <button class="nav-link flex items-center gap-1 {{ request()->routeIs('education.*') ? 'nav-link-active' : '' }} text-sm">
+                            Pendidikan
+                            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="absolute left-0 mt-2 w-64 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform group-hover:translate-y-0 -translate-y-2">
+                            <div class="py-2">
+                                <a href="{{ route('education.tk') }}" class="dropdown-item">Taman Kanak-Kanak (TK)</a>
+                                <a href="{{ route('education.sd') }}" class="dropdown-item">Sekolah Dasar (SD)</a>
+                                <a href="{{ route('education.smp') }}" class="dropdown-item">Sekolah Menengah Pertama (SMP)</a>
+                                <a href="{{ route('education.sma') }}" class="dropdown-item">Sekolah Menengah Atas (SMA)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prestasi Dropdown (BARU) -->
+                    <div class="relative group">
+                        <button class="nav-link flex items-center gap-1 {{ request()->routeIs('achievement.*') ? 'nav-link-active' : '' }} text-sm">
+                            Prestasi
+                            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform group-hover:translate-y-0 -translate-y-2">
+                            <div class="py-2">
+                                <a href="{{ route('achievement.index') }}" class="dropdown-item">Semua Prestasi</a>
+                                <a href="{{ route('achievement.akademik') }}" class="dropdown-item">Prestasi Akademik</a>
+                                <a href="{{ route('achievement.non-akademik') }}" class="dropdown-item">Prestasi Non-Akademik</a>
+                                <a href="{{ route('achievement.lainnya') }}" class="dropdown-item">Prestasi Lainnya</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="{{ route('program.index') }}" class="nav-link {{ request()->routeIs('program.*') ? 'nav-link-active' : '' }} text-sm">
                         Kegiatan
                     </a>
-                    <a href="{{ route('information.index') }}" class="nav-link {{ request()->routeIs('information.*') ? 'nav-link-active' : '' }}text-sm">
+                    <a href="{{ route('information.index') }}" class="nav-link {{ request()->routeIs('information.*') ? 'nav-link-active' : '' }} text-sm">
                         Informasi
-                    </a>
-                    <a href="{{ route('gallery.index') }}" class="nav-link {{ request()->routeIs('gallery.*') ? 'nav-link-active' : '' }} text-sm">
-                        Prestasi
                     </a>
                     <a href="{{ route('feedback.index') }}" class="nav-link {{ request()->routeIs('feedback.*') ? 'nav-link-active' : '' }} text-sm">
                         Saran
@@ -161,7 +165,7 @@
                         Kontak
                     </a>
                     
-                    <a href="#" class="btn btn-primary ml-4 text-xs">
+                    <a href="{{ route('ppdb') }}" class=" nav-link {{ request()->routeIs('ppdb.*') ? 'nav-link-active' : '' }} btn btn-primary ml-4 text-sm text-white">
                         PPDB
                     </a>
                 </div>
@@ -189,20 +193,19 @@
                         </svg>
                     </button>
                     <div id="mobile-dropdown" class="hidden pl-4 mt-2 space-y-2">
-                        <a href="{{ route('about.profile') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Profil Sekolah</a>
-                        <a href="{{ route('about.vision-mission') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Visi, Misi & Tujuan</a>
-                        <a href="{{ route('about.history') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Sejarah Sekolah</a>
-                        <a href="{{ route('about.structure') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Struktur Organisasi</a>
+                        <a href="{{ route('about.profile') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Profil</a>
+                        <a href="{{ route('about.vision-mission') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Pendahuluan Sekolah</a>                        <a href="{{ route('about.structure') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Struktur Organisasi</a>
+                        <a href="{{ route('about.advantages') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Kelebihan Sekolah</a>
                         <a href="{{ route('about.facilities') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Fasilitas</a>
                         <a href="{{ route('about.teaching-staff') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Staff Pengajar</a>
                         <a href="{{ route('about.educational-staff') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Staff Tenaga Pendidikan</a>
                     </div>
                 </div>
                 
-                <a href="{{ route('agenda.index') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Agenda</a>
-                <a href="{{ route('extracurricular.index') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Ekstrakurikuler</a>
+                <a href="{{ route('education.index') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Jenjang Pendidikan</a>
+                <a href="{{ route('achievement.index') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Prestasi</a>
+                <a href="{{ route('program.index') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Kegiatan</a>
                 <a href="{{ route('information.index') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Informasi</a>
-                <a href="{{ route('gallery.index') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Galeri</a>
                 <a href="{{ route('feedback.index') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Masukan & Saran</a>
                 <a href="{{ route('contact.index') }}" class="block px-4 py-2 rounded-lg hover:bg-neutral-100">Kontak</a>
                 <a href="#" class="block px-4 py-2 bg-primary-600 text-white rounded-lg text-center">PPDB</a>

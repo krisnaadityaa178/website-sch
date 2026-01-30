@@ -21,12 +21,6 @@ class StatsOverviewWidget extends BaseWidget
                 ->color('success')
                 ->chart([7, 12, 9, 14, 16, 18, 20]),
 
-            Stat::make('Agenda Mendatang', Agenda::upcoming()->count())
-                ->description('Agenda yang akan datang')
-                ->descriptionIcon('heroicon-o-calendar-days')
-                ->color('warning')
-                ->chart([4, 6, 8, 5, 7, 9, 11]),
-
             Stat::make('Total Staff', Staff::active()->count())
                 ->description('Staff aktif')
                 ->descriptionIcon('heroicon-o-user-group')

@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Beranda - Yayasan Perguruan Gadjah Mada')
+@section('title', 'Beranda - Yayasan Perguruan Gajah Mada')
 
 @section('content')
 
@@ -204,6 +204,116 @@
 </section>
 @endif
 
+{{-- Program & Kegiatan Preview (BARU) --}}
+<section class="section bg-neutral-50">
+    <div class="container-custom">
+        <div class="text-center mb-12">
+            <h2 class="section-title">Program & Kegiatan</h2>
+            <p class="section-subtitle">Program dan kegiatan sekolah yang aktif dan bermanfaat</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @forelse($programs ?? [] as $program)
+            <div class="card card-hover">
+                @if($program->image)
+                <div class="relative overflow-hidden rounded-lg mb-4 -mx-6 -mt-6">
+                    <img src="{{ Storage::url($program->image) }}" 
+                        alt="{{ $program->title }}" 
+                        class="w-full h-56 object-cover hover:scale-110 transition-transform duration-500">
+                    @if($program->type)
+                    <div class="absolute top-4 left-4">
+                        <span class="badge badge-primary">{{ $program->type }}</span>
+                    </div>
+                    @endif
+                </div>
+                @endif
+                <h3 class="font-heading font-bold text-xl mb-3">{{ $program->title }}</h3>
+                <p class="text-neutral-600 mb-4">{{ Str::limit($program->description, 120) }}</p>
+                @if($program->event_date)
+                <div class="flex items-center gap-2 text-sm text-neutral-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <span>{{ $program->event_date->format('d M Y') }}</span>
+                </div>
+                @endif
+            </div>
+            @empty
+            <div class="col-span-3 text-center py-12">
+                <p class="text-neutral-500">Data program & kegiatan belum tersedia</p>
+            </div>
+            @endforelse
+        </div>
+
+        @if(isset($programs) && $programs->count() > 0)
+        <div class="text-center mt-8">
+            <a href="{{ route('program.index') }}" class="btn btn-primary">Lihat Semua Program</a>
+        </div>
+        @endif
+    </div>
+</section>
+
+{{-- Prestasi Preview (BARU) --}}
+<section class="section bg-white">
+    <div class="container-custom">
+        <div class="text-center mb-12">
+            <h2 class="section-title">Prestasi Siswa</h2>
+            <p class="section-subtitle">Capaian dan prestasi membanggakan siswa-siswi kami</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            @forelse($achievements ?? [] as $achievement)
+            <div class="card card-hover text-center">
+                @if($achievement->image)
+                <div class="relative overflow-hidden rounded-lg mb-4 -mx-6 -mt-6">
+                    <img src="{{ Storage::url($achievement->image) }}" 
+                        alt="{{ $achievement->title }}" 
+                        class="w-full h-48 object-cover hover:scale-110 transition-transform duration-300">
+                    <div class="absolute top-4 right-4">
+                        <span class="badge {{ $achievement->category == 'akademik' ? 'badge-primary' : ($achievement->category == 'non-akademik' ? 'badge-success' : 'badge-warning') }}">
+                            {{ $achievement->category_label }}
+                        </span>
+                    </div>
+                </div>
+                @endif
+                
+                @if($achievement->rank)
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-accent-yellow-100 text-accent-yellow-600 rounded-full mb-3 -mt-8 relative z-10 border-4 border-white shadow-md">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                @endif
+                
+                <h3 class="font-heading font-bold text-lg mb-2 line-clamp-2">{{ $achievement->title }}</h3>
+                
+                @if($achievement->student_name)
+                <p class="text-sm text-neutral-600 mb-2">{{ $achievement->student_name }}</p>
+                @endif
+                
+                @if($achievement->rank)
+                <div class="inline-block px-3 py-1 bg-accent-yellow-100 text-accent-yellow-700 rounded-full text-sm font-semibold mb-3">
+                    {{ $achievement->rank }}
+                </div>
+                @endif
+                
+                <p class="text-neutral-600 text-sm line-clamp-2">{{ Str::limit($achievement->description, 80) }}</p>
+            </div>
+            @empty
+            <div class="col-span-4 text-center py-12">
+                <p class="text-neutral-500">Data prestasi belum tersedia</p>
+            </div>
+            @endforelse
+        </div>
+
+        @if(isset($achievements) && $achievements->count() > 0)
+        <div class="text-center mt-8">
+            <a href="{{ route('achievement.index') }}" class="btn btn-primary">Lihat Semua Prestasi</a>
+        </div>
+        @endif
+    </div>
+</section>
+
 {{-- Latest News/Information --}}
 <section class="section bg-neutral-50">
     <div class="container-custom">
@@ -269,65 +379,6 @@
     </div>
 </section>
 
-{{-- Upcoming Agendas --}}
-<section class="section bg-white">
-    <div class="container-custom">
-        <div class="flex items-center justify-between mb-12">
-            <div>
-                <h2 class="section-title font-semibold">Agenda Mendatang</h2>
-                <p class="section-subtitle">Jadwal kegiatan sekolah</p>
-            </div>
-            <a href="{{ route('agenda.index') }}" class="btn btn-outline hidden md:inline-flex">
-                Lihat Semua
-            </a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            @forelse($upcomingAgendas as $agenda)
-            <div class="flex gap-6 p-6 bg-neutral-50 rounded-xl hover:shadow-md transition-shadow">
-                <div class="flex-shrink-0">
-                    <div class="w-16 h-16 bg-primary-600 text-white rounded-lg flex flex-col items-center justify-center">
-                        <span class="text-2xl font-bold">{{ $agenda->start_date->format('d') }}</span>
-                        <span class="text-xs uppercase">{{ $agenda->start_date->format('M') }}</span>
-                    </div>
-                </div>
-                <div class="flex-1">
-                    <h3 class="font-heading font-bold text-lg mb-2">{{ $agenda->title }}</h3>
-                    <div class="space-y-1 text-sm text-neutral-600">
-                        @if($agenda->time)
-                        <p class="flex items-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                            {{ $agenda->time }}
-                        </p>
-                        @endif
-                        @if($agenda->location)
-                        <p class="flex items-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                            {{ $agenda->location }}
-                        </p>
-                        @endif
-                    </div>
-                </div>
-            </div>
-            @empty
-            <div class="col-span-2 text-center py-12 bg-neutral-50 rounded-xl">
-                <p class="text-neutral-500">Tidak ada agenda mendatang</p>
-            </div>
-            @endforelse
-        </div>
-
-        @if($upcomingAgendas->count() > 0)
-        <div class="text-center mt-8 md:hidden">
-            <a href="{{ route('agenda.index') }}" class="btn btn-outline">Lihat Semua Agenda</a>
-        </div>
-        @endif
-    </div>
-</section>
 
 {{-- Staff Highlights --}}
 <section class="section bg-neutral-50">
@@ -402,86 +453,6 @@
         <div class="text-center mt-8">
             <a href="{{ route('about.facilities') }}" class="btn btn-outline">Lihat Semua Fasilitas</a>
         </div>
-    </div>
-</section>
-
-{{-- Extracurriculars Preview --}}
-<section class="section bg-neutral-50">
-    <div class="container-custom">
-        <div class="text-center mb-12">
-            <h2 class="section-title font-semibold">Ekstrakurikuler</h2>
-            <p class="section-subtitle">Berbagai kegiatan untuk mengembangkan bakat dan minat siswa</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @forelse($extracurriculars as $ekskul)
-            <div class="card card-hover">
-                @if($ekskul->image)
-                <div class="relative overflow-hidden rounded-lg mb-4">
-                    <img src="{{ Storage::url($ekskul->image) }}" 
-                        alt="{{ $ekskul->name }}" 
-                        class="w-full h-48 object-cover hover:scale-110 transition-transform duration-300">
-                </div>
-                @endif
-                <h3 class="font-heading font-bold text-xl mb-3">{{ $ekskul->name }}</h3>
-                <p class="text-neutral-600 mb-4">{{ Str::limit(strip_tags($ekskul->description), 120) }}</p>
-                @if($ekskul->coach)
-                <div class="flex items-center gap-2 text-sm text-neutral-500">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                    </svg>
-                    <span>Pembina: {{ $ekskul->coach }}</span>
-                </div>
-                @endif
-            </div>
-            @empty
-            <div class="col-span-3 text-center py-12">
-                <p class="text-neutral-500">Data ekstrakurikuler belum tersedia</p>
-            </div>
-            @endforelse
-        </div>
-
-        <div class="text-center mt-8">
-            <a href="{{ route('extracurricular.index') }}" class="btn btn-primary">Lihat Semua Ekstrakurikuler</a>
-        </div>
-    </div>
-</section>
-
-{{-- Gallery Preview --}}
-<section class="section bg-white">
-    <div class="container-custom">
-        <div class="text-center mb-12">
-            <h2 class="section-title font-semibold">Galeri Kegiatan</h2>
-            <p class="section-subtitle">Dokumentasi kegiatan dan momen penting sekolah</p>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            @forelse($latestGalleries as $gallery)
-            <div class="relative group overflow-hidden rounded-lg aspect-square cursor-pointer">
-                <img src="{{ Storage::url($gallery->image) }}" 
-                    alt="{{ $gallery->title }}" 
-                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
-                        <h3 class="font-semibold mb-1">{{ $gallery->title }}</h3>
-                        @if($gallery->event_date)
-                        <p class="text-sm text-white/80">{{ $gallery->event_date->format('d M Y') }}</p>
-                        @endif
-                    </div>
-                </div>
-            </div>
-            @empty
-            <div class="col-span-4 text-center py-12">
-                <p class="text-neutral-500">Galeri foto belum tersedia</p>
-            </div>
-            @endforelse
-        </div>
-
-        @if($latestGalleries->count() > 0)
-        <div class="text-center mt-8">
-            <a href="{{ route('gallery.index') }}" class="btn btn-outline">Lihat Semua Galeri</a>
-        </div>
-        @endif
     </div>
 </section>
 
@@ -563,7 +534,7 @@
             Wujudkan mimpi dan raih prestasi terbaik di Yayasan Perguruan Gadjah Mada
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="{{ route('information.category', 'PMB') }}" class="btn btn-accent">
+            <a href="{{ route('ppdb') }}" class="btn btn-accent">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                 </svg>

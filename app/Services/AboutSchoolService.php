@@ -1,4 +1,5 @@
 <?php
+// app/Services/AboutSchoolService.php (UPDATED)
 
 namespace App\Services;
 
@@ -17,14 +18,27 @@ class AboutSchoolService
         return $this->getByType('profile');
     }
 
-    public function getVisionMission()
+    // NEW: Updated method untuk vision_mission_values
+    public function getVisionMissionValues()
     {
         return $this->getByType('vision_mission');
     }
 
+    // NEW: Advantages instead of history
+    public function getAdvantages()
+    {
+        return $this->getByType('advantages');
+    }
+
+    // OLD: Keep for backward compatibility
     public function getHistory()
     {
-        return $this->getByType('history');
+        // Try advantages first, fallback to history
+        $data = $this->getByType('advantages');
+        if (!$data) {
+            $data = $this->getByType('history');
+        }
+        return $data;
     }
 
     public function getStructure()

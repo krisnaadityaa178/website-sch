@@ -1,8 +1,8 @@
-{{-- resources/views/frontend/about/history.blade.php --}}
+<!-- {{-- resources/views/frontend/about/history.blade.php --}}
 
 @extends('layouts.app')
 
-@section('title', 'Sejarah Sekolah - SMA Swasta Harapan Medan')
+@section('title', 'Sejarah Sekolah - Yayasan Perguruan Gajah Mada')
 
 @section('content')
 
@@ -60,4 +60,4 @@
     </div>
 </section>
 
-@endsection
+@endsection -->

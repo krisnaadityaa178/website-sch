@@ -20,12 +20,12 @@ class Feedback extends Model
         'status',
         'admin_response',
         'responded_at',
-        'is_featured', // ✅ WAJIB
+        'is_featured',
     ];
 
     protected $casts = [
         'responded_at' => 'datetime',
-        'is_featured' => 'boolean', // ✅ WAJIB
+        'is_featured' => 'boolean',
     ];
 
     /* ========= SCOPES ========= */

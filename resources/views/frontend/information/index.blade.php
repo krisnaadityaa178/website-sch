@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Informasi & Berita - Yayasan Perguruan Gadjah Mada')
+@section('title', 'Informasi & Berita - Yayasan Perguruan Gajah Mada')
 
 @section('content')
 
@@ -94,7 +94,7 @@
                     <div class="space-y-2">
                         @foreach($categories as $category)
                         <a href="{{ route('information.category', $category) }}" 
-                           class="flex items-center justify-between p-3 rounded-lg hover:bg-neutral-50 transition-colors group">
+                            class="flex items-center justify-between p-3 rounded-lg hover:bg-neutral-50 transition-colors group">
                             <span class="text-neutral-700 group-hover:text-primary-600">{{ $category }}</span>
                             <svg class="w-4 h-4 text-neutral-400 group-hover:text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>

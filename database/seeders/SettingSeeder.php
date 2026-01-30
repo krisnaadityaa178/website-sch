@@ -13,19 +13,19 @@ class SettingSeeder extends Seeder
             // General Settings
             [
                 'key' => 'site_name',
-                'value' => 'SMA Swasta Harapan Medan',
+                'value' => 'Yayasan Perguruan Gajah Mada Medan',
                 'type' => 'text',
                 'group' => 'general',
             ],
             [
                 'key' => 'site_tagline',
-                'value' => 'Mewujudkan Generasi Unggul di Bidang Iman, Ilmu dan Amal',
+                'value' => 'Membentuk Anak Berkarakter, Berprestasi, dan Siap Menghadapi Masa Depan. ',
                 'type' => 'text',
                 'group' => 'general',
             ],
             [
                 'key' => 'site_description',
-                'value' => 'SMA Swasta Harapan Medan adalah sekolah menengah atas yang berfokus pada pengembangan karakter dan prestasi akademik siswa.',
+                'value' => 'Sekolah Gajah Mada adalah sekolah swasta yang menyelenggarakan pendidikan jenjang TK, SD, SMP, dan SMA.',
                 'type' => 'textarea',
                 'group' => 'general',
             ],
@@ -59,7 +59,7 @@ class SettingSeeder extends Seeder
             // Footer Settings
             [
                 'key' => 'footer_about',
-                'value' => 'SMA Swasta Harapan Medan berkomitmen untuk memberikan pendidikan berkualitas yang mengembangkan potensi siswa secara holistik.',
+                'value' => '',
                 'type' => 'textarea',
                 'group' => 'footer',
             ],

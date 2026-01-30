@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 
-@section('title', $information->title . ' - Yayasan Perguruan Gadjah Mada')
+@section('title', $information->title . ' - Yayasan Perguruan Gajah Mada')
 @section('meta_description', $information->excerpt ?? Str::limit(strip_tags($information->content), 160))
 
 @section('content')

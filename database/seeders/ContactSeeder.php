@@ -10,22 +10,22 @@ class ContactSeeder extends Seeder
     public function run(): void
     {
         Contact::create([
-            'school_name' => 'SMA Swasta Harapan Medan',
-            'address' => 'Alamat Jalan, Imam Bonjol No. 35 Medan, Kelurahan Jati, Kecamatan Medan Maimun, Kota Medan - 20152',
-            'phone' => '061-4554242',
-            'phone_alt' => '081279871821',
-            'email' => 'smaharasal@gmail.com',
-            'website' => 'https://www.smaharapanmedan.sch.id',
-            'whatsapp' => '081279871821',
-            'maps_embed' => null, // Add Google Maps embed code here
-            'latitude' => 3.5952, // Example coordinates for Medan
-            'longitude' => 98.6722,
+            'school_name' => 'Yayasan Perguruan Gajah Mada',
+            'address' => ' Jl. HM. Said No.19, Gaharu, Kec. Medan Tim., Kota Medan, Sumatera Utara - 20233',
+            'phone' => '061-4514978',
+            'phone_alt' => '081256623526',
+            'email' => 'ypgajahmada19@gmail.com',
+            'website' => 'https://gajahmada.sch.id',
+            'whatsapp' => '081256623526',
+            'maps_embed' => null,
+            'latitude' => 3.6036406656028164,
+            'longitude' => 98.68242841269667,
             'social_media' => [
-                'facebook' => 'https://www.facebook.com/SmaharapanMedan',
-                'twitter' => 'https://twitter.com/smaharapanmedan',
-                'instagram' => 'https://www.instagram.com/sma_harapan1_medan',
-                'youtube' => 'https://www.youtube.com/@smaharapan1medan22',
-                'tiktok' => 'https://www.tiktok.com/@smaharapan1_medan',
+                'facebook' => 'https://www.facebook.com/ypgajahmada',
+                'twitter' => 'https://twitter.com/ypgajahmada',
+                'instagram' => 'https://www.instagram.com/ypgajahmada_19',
+                'youtube' => 'https://www.youtube.com/@ypgajahmada',
+                'tiktok' => 'https://www.tiktok.com/@ypgajahmada',
             ],
         ]);
     }

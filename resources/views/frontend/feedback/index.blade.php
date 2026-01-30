@@ -48,11 +48,11 @@
                     <div>
                         <label for="name" class="block text-sm font-medium text-neutral-700 mb-2">Nama Lengkap *</label>
                         <input type="text" 
-                               id="name" 
-                               name="name" 
-                               value="{{ old('name') }}"
-                               class="input @error('name') border-red-500 @enderror" 
-                               required>
+                                id="name" 
+                                name="name" 
+                                value="{{ old('name') }}"
+                                class="input @error('name') border-red-500 @enderror" 
+                                required>
                         @error('name')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
@@ -62,11 +62,11 @@
                         <div>
                             <label for="email" class="block text-sm font-medium text-neutral-700 mb-2">Email *</label>
                             <input type="email" 
-                                   id="email" 
-                                   name="email" 
-                                   value="{{ old('email') }}"
-                                   class="input @error('email') border-red-500 @enderror" 
-                                   required>
+                                    id="email" 
+                                    name="email" 
+                                    value="{{ old('email') }}"
+                                    class="input @error('email') border-red-500 @enderror" 
+                                    required>
                             @error('email')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                             @enderror
@@ -75,10 +75,10 @@
                         <div>
                             <label for="phone" class="block text-sm font-medium text-neutral-700 mb-2">Telepon</label>
                             <input type="tel" 
-                                   id="phone" 
-                                   name="phone" 
-                                   value="{{ old('phone') }}"
-                                   class="input @error('phone') border-red-500 @enderror">
+                                    id="phone" 
+                                    name="phone" 
+                                    value="{{ old('phone') }}"
+                                    class="input @error('phone') border-red-500 @enderror">
                             @error('phone')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                             @enderror
@@ -104,10 +104,10 @@
                     <div>
                         <label for="message" class="block text-sm font-medium text-neutral-700 mb-2">Pesan *</label>
                         <textarea id="message" 
-                                  name="message" 
-                                  rows="6" 
-                                  class="textarea @error('message') border-red-500 @enderror" 
-                                  required>{{ old('message') }}</textarea>
+                                    name="message" 
+                                    rows="6" 
+                                    class="textarea @error('message') border-red-500 @enderror" 
+                                    required>{{ old('message') }}</textarea>
                         @error('message')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror

@@ -5,11 +5,8 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Services\SliderService;
 use App\Services\InformationService;
-use App\Services\AgendaService;
-use App\Services\GalleryService;
 use App\Services\AboutSchoolService;
 use App\Models\Staff;
-use App\Models\Extracurricular;
 use App\Models\Facility;
 use App\Models\Information;
 use App\Models\Feedback;
@@ -19,8 +16,6 @@ class HomeController extends Controller
     public function __construct(
         protected SliderService $sliderService,
         protected InformationService $informationService,
-        protected AgendaService $agendaService,
-        protected GalleryService $galleryService,
         protected AboutSchoolService $aboutSchoolService
     ) {}
 
@@ -44,6 +39,18 @@ class HomeController extends Controller
             'achievements' => \App\Models\Setting::get('total_achievements', 16),
         ];
 
+        // Get programs (BARU - Ganti Ekstrakurikuler)
+        $programs = \App\Models\Program::active()
+            ->ordered()
+            ->take(6)
+            ->get();
+
+        // Get achievements (BARU - untuk homepage)
+        $achievements = \App\Models\Achievement::active()
+            ->recent()
+            ->take(4)
+            ->get();
+
         // Get featured information/news
         $featuredNews = $this->informationService->getFeaturedInformation(3);
 
@@ -55,8 +62,7 @@ class HomeController extends Controller
             ->limit(6)
             ->get();
 
-        // Get upcoming agendas
-        $upcomingAgendas = $this->agendaService->getUpcomingAgendas(5);
+        $educationLevels = \App\Models\EducationLevel::active()->ordered()->get();
 
         // Get teaching staff for homepage display
         $teachingStaff = Staff::where('is_active', true)
@@ -70,15 +76,6 @@ class HomeController extends Controller
             ->orderBy('order', 'asc')
             ->take(6)
             ->get();
-
-        // Get extracurriculars
-        $extracurriculars = Extracurricular::where('is_active', true)
-            ->orderBy('order', 'asc')
-            ->take(6)
-            ->get();
-
-        // Get latest galleries
-        $latestGalleries = $this->galleryService->getLatestGalleries(8);
         
         // Get featured testimonials/feedback
         $testimonials = Feedback::where('is_featured', true)
@@ -93,12 +90,13 @@ class HomeController extends Controller
             'stats',
             'featuredNews',
             'latestNews',
-            'upcomingAgendas',
+            'educationLevels',
             'teachingStaff',
             'facilities',
-            'extracurriculars',
-            'latestGalleries',
+            'programs',
+            'achievements',
             'testimonials'
+
         ));
     }
 

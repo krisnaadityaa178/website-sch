@@ -1,4 +1,5 @@
 <?php
+// app/Http/Controllers/Frontend/AboutController.php 
 
 namespace App\Http\Controllers\Frontend;
 
@@ -21,14 +22,15 @@ class AboutController extends Controller
 
     public function visionMission()
     {
-        $visionMission = $this->aboutSchoolService->getVisionMission();
+        $visionMission = $this->aboutSchoolService->getVisionMissionValues();
         return view('frontend.about.vision-mission', compact('visionMission'));
     }
 
-    public function history()
+    public function advantages()
     {
-        $history = $this->aboutSchoolService->getHistory();
-        return view('frontend.about.history', compact('history'));
+        // NEW: Ganti history dengan advantages
+        $advantages = $this->aboutSchoolService->getAdvantages();
+        return view('frontend.about.advantages', compact('advantages'));
     }
 
     public function structure()

@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Staff Pengajar - SMA Swasta Harapan Medan')
+@section('title', 'Staff Pengajar - Yayasan Perguruan Gajah Mada')
 
 @section('content')
 

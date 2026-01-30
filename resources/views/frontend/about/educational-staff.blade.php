@@ -1,9 +1,8 @@
 {{-- resources/views/frontend/about/educational-staff.blade.php --}}
-{{-- Same structure as teaching-staff, just change the title and description --}}
 
 @extends('layouts.app')
 
-@section('title', 'Staff Tenaga Pendidikan - SMA Swasta Harapan Medan')
+@section('title', 'Staff Tenaga Pendidikan - Yayasan Perguruan Gajah Mada')
 
 @section('content')
 
@@ -30,8 +29,8 @@
             <div class="card text-center group hover:shadow-xl transition-shadow">
                 <div class="w-40 h-40 mx-auto mb-6">
                     <img src="{{ Storage::url($member->photo) }}" 
-                         alt="{{ $member->name }}" 
-                         class="w-full h-full rounded-full object-cover border-4 border-secondary-100 group-hover:border-secondary-300 transition-colors shadow-md">
+                        alt="{{ $member->name }}" 
+                        class="w-full h-full rounded-full object-cover border-4 border-secondary-100 group-hover:border-secondary-300 transition-colors shadow-md">
                 </div>
                 
                 <h3 class="font-heading font-bold text-lg text-neutral-900 mb-1">

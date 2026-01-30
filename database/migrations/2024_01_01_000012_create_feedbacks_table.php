@@ -16,6 +16,7 @@ return new class extends Migration
             $table->enum('type', ['feedback', 'suggestion', 'complaint'])->default('feedback');
             $table->text('message');
             $table->enum('status', ['pending', 'reviewed', 'responded'])->default('pending');
+            $table->boolean('is_featured')->default(false);
             $table->text('admin_response')->nullable();
             $table->timestamp('responded_at')->nullable();
             $table->timestamps();

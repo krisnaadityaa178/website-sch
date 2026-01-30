@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Struktur Organisasi - Yayasan Perguruan Gadjah Mada')
+@section('title', 'Struktur Organisasi - Yayasan Perguruan Gajah Mada')
 
 @section('content')
 
@@ -31,8 +31,8 @@
             @if($structure->image)
             <div class="mb-12">
                 <img src="{{ Storage::url($structure->image) }}" 
-                     alt="Struktur Organisasi" 
-                     class="w-full rounded-2xl shadow-xl hover:shadow-2xl transition-shadow">
+                    alt="Struktur Organisasi" 
+                    class="w-full rounded-2xl shadow-xl hover:shadow-2xl transition-shadow">
             </div>
             @endif
 

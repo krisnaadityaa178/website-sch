@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ContactSeeder::class,
             SettingSeeder::class,
-            // UserSeeder::class, // Optional: untuk create admin user
+            UserSeeder::class
         ]);
     }
 }

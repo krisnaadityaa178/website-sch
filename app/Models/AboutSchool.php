@@ -16,6 +16,10 @@ class AboutSchool extends Model
         'title',
         'content',
         'image',
+        'introduction',
+        'vision',
+        'mission',
+        'values',
         'meta_data',
         'is_active',
     ];

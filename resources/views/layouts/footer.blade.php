@@ -12,9 +12,6 @@
                         <p class="text-xl text-white font-semibold">Gadjah Mada</p>
                     </div>
                 </div>
-                <!-- <p class="text-sm text-neutral-400 leading-relaxed">
-                    {{ App\Models\Setting::get('footer_about', 'SMA Swasta Harapan Medan berkomitmen untuk memberikan pendidikan berkualitas yang mengembangkan potensi siswa secara holistik.') }}
-                </p> -->
                 
                 <!-- Address -->
                 <div class="space-y-2">
@@ -79,12 +76,6 @@
                     </li>
                     <li>
                         <a href="{{ route('about.educational-staff') }}" class="text-sm text-neutral-400 hover:text-secondary-400 transition-colors">Staf Pengajar</a>
-                    </li>
-                    <li>
-                        <a href="{{ route('gallery.index') }}" class="text-sm text-neutral-400 hover:text-secondary-400 transition-colors">Galeri</a>
-                    </li>
-                    <li>
-                        <a href="{{ route('agenda.index') }}" class="text-sm text-neutral-400 hover:text-secondary-400 transition-colors">Agenda</a>
                     </li>
                     <li>
                         <a href="{{ route('about.facilities') }}" class="text-sm text-neutral-400 hover:text-secondary-400 transition-colors">Fasilitas</a>

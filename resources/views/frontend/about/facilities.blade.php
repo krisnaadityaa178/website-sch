@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Fasilitas - SMA Swasta Harapan Medan')
+@section('title', 'Fasilitas - Yayasan Perguruan Gajah Mada')
 
 @section('content')
 
@@ -22,8 +22,8 @@
                 @if($facility->image)
                 <div class="relative overflow-hidden -mx-6 -mt-6 mb-6">
                     <img src="{{ Storage::url($facility->image) }}" 
-                         alt="{{ $facility->name }}" 
-                         class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        alt="{{ $facility->name }}" 
+                        class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                 </div>
                 @endif
